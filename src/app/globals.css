@@ -45,8 +45,9 @@ main {
   position: relative;
   display: flex;
   overflow: hidden;
-  padding: 7.5rem 5vw 0rem 5vw;
+  padding: 7.5rem 1vw 0rem calc(250px + 1vw);
   width: 100%;
+  transition: padding 0.35s ease;
 }
 
 main::before {
@@ -84,4 +85,10 @@ input {
   padding: 8px 12px;
   background-color: white;
   z-index: 1;
+}
+
+@media (max-width: 1000px) {
+  main {
+    padding: 7.5rem 1vw 0rem 1vw;
+  }
 }

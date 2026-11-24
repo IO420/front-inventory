@@ -16,7 +16,7 @@ export default async function Home(props: {
       <div
         style={{
           display: "flex",
-          gap: "1.5rem",
+          gap: "1rem",
           marginTop: "1rem",
         }}
       >
