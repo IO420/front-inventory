@@ -1,20 +1,18 @@
 import Image from "next/image";
 import { Column } from "../Table/Grid/interfaceTable";
-
-export interface Product {
-  id_product: number;
-  name: string;
-  location: string;
-  quantity: number;
-  brand: string;
-  price: number;
-  sale: string;
-  image: string;
-}
+import { Product } from "@/types/product";
 
 export const tableProduct = (
   onTransferClick: (row: Product) => void,
 ): Column<Product>[] => [
+  {
+    key: "image",
+    label: "Imagen",
+    align: "center",
+    editable: false,
+    width: "60px",
+    image: true,
+  },
   { key: "name", label: "Producto", align: "start", editable: false },
   {
     key: "location",
@@ -79,13 +77,5 @@ export const tableProduct = (
         </button>
       );
     },
-  },
-  {
-    key: "image",
-    label: "Imagen",
-    align: "center",
-    editable: false,
-    width: "100px",
-    image: true,
   },
 ];

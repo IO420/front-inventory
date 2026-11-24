@@ -1,8 +1,8 @@
-import { Product } from "@/components/product/columns";
 import SearchProduct from "./searchProduct";
 import styles from "./searchProduct.module.css";
 import { envConfig } from "@/actions/config";
 import { apiServerRequest } from "@/actions/apiConfig/config";
+import { Product } from "@/types/product";
 
 async function fetchProducts(query: string): Promise<Product[]> {
   if (!query) return [];
@@ -29,7 +29,7 @@ export default async function SectionProduct(props: {
 
   return (
     <section className={styles.togleContainer}>
-      <h1 className={styles.text}>Encuentra tus Productos</h1>
+      <h1 className={styles.text}>Productos en Inventario</h1>
 
       <SearchProduct initialProducts={products} searchQuery={productQuery} />
     </section>
