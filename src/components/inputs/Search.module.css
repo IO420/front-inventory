@@ -1,0 +1,237 @@
+.containerForm {
+  width: 100%;
+  max-width: 450px;
+  gap: 1rem;
+}
+
+.label {
+  font-size: 1.4rem;
+  font-weight: bold;
+  display: block;
+}
+
+.groupInput {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.button {
+  font-size: 1.4rem;
+  padding: 1rem 1.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  height: 3.5rem;
+  max-width: 240px;
+  font-weight: bold;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.button {
+  color: #ffffff;
+}
+
+.button:disabled {
+  background-color: #bfc6d1;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.buttonSearch {
+  background-color: #6588DA;
+}
+
+.buttonSearch:hover {
+  background-color: #1d4ed8;
+}
+
+.customSelect {
+  outline: 1px solid #dfe5ed;
+  border-radius: 8px;
+  position: relative;
+  flex: 1;
+  width: 100%;
+  font-size: 1.4rem;
+  max-height: fit-content;
+}
+
+.customSelect.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.option {
+  padding: 10px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+}
+
+.option:not(.disabled):hover {
+  background-color: #f0f0f0;
+}
+
+.option.disabled {
+  cursor: not-allowed;
+  color: #999;
+}
+
+.option.active {
+  background-color: #e6f0ff;
+  font-weight: 600;
+}
+
+.option:hover {
+  background-color: #f0f0f0;
+}
+
+.selectHeader {
+  border-radius: 8px;
+  padding: 0px 6px;
+  min-width: 61px;
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #fff;
+}
+
+.selectHeader span {
+  font-size: 12px;
+}
+
+.selectHeaderMount {
+  border-radius: 8px;
+  padding: 0px 6px;
+  min-width: 100px;
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #fff;
+}
+
+.selectHeaderMount span {
+  font-size: 12px;
+}
+
+.placeholder {
+  color: #999;
+}
+
+.options {
+  position: absolute;
+  bottom: 105%;
+  left: 0;
+  right: 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  z-index: 2;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.inputSelect {
+  border: none;
+  padding: 0 5px;
+  margin: 0;
+}
+
+.inputSelect:focus {
+  background-color: #fff;
+  outline: none;
+  box-shadow: none;
+}
+
+.arrow {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 5px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #29364b;
+  transition: transform 0.2s ease;
+}
+
+.up {
+  transform: rotate(180deg);
+}
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.column {
+  flex-direction: column;
+  align-items: start;
+}
+
+.refresh {
+  position: absolute;
+  right: -45px;
+  bottom: 0;
+  background-color: #a9da65;
+  outline: 2px solid #69a910;
+  border-radius: 8px;
+  height: 35px;
+  width: 35px;
+  content: "";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.inputContainer label {
+  font-size: 12px;
+  display: inline-block;
+  vertical-align: middle;
+  font-weight: bold;
+  color: #29364b;
+}
+
+.inputContainer label span{
+  color:#d94242;
+}
+
+.inputContainer select {
+  font-size: 1.4rem;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  vertical-align: middle;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: 1rem;
+}
+
+.inputContainer select:hover {
+  border-color: #007bff;
+  box-shadow: 0px 0px 0px rgba(0, 123, 255, 0.3);
+}
+
+.inputContainer select:focus {
+  border-color: #c2c3c5;
+  /* azul al enfocar */
+  box-shadow: 0 0 4px rgba(59, 130, 246, 0.4);
+  outline: none;
+}
+
+.selectYear {
+  width: 30px;
+  min-width: 30px;
+}
