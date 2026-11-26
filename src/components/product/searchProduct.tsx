@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Product, tableProduct } from "@/components/product/columns";
+import { tableProduct } from "@/components/product/columns";
 import DataGrid from "@/components/Table/Grid/Table";
 import styles from "./searchProduct.module.css";
 import Image from "next/image";
-import CreateProduct from "./createProduct";
 import InventoryEntryCard from "./card";
+import { Product } from "@/types/product";
 
 interface SearchProductProps {
   initialProducts: Product[];
