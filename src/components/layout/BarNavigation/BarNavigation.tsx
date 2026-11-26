@@ -1,23 +1,21 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
-
+import { usePathname } from "next/navigation";
 import "./BarNavigation.css";
-import LogoutButton from "../Logout/LogoutButton";
-// import ChangePasswordButton from "../../ChangePasswordButton";
 
-export default function BarNavigation() {
-  const [openMenu, setOpenMenu] = useState(false);
+interface BarNavigationProps {
+  openMenu: boolean;
+  closeMenu: () => void;
+}
+
+export default function BarNavigation({
+  openMenu,
+  closeMenu,
+}: BarNavigationProps) {
   const [openSubMenu, setOpenSubMenu] = useState<number | null>(null);
 
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const periodo = searchParams.get("periodo");
-
-  const withPeriodo = (path: string) =>
-    periodo ? `${path}?periodo=${periodo}` : path;
 
   const isActive = (paths: string[]) => {
     return paths.some((path) =>
@@ -25,69 +23,68 @@ export default function BarNavigation() {
     );
   };
 
-  const toggleMenu = () => setOpenMenu(!openMenu);
   const toggleSubMenu = (index: number) => {
     if (typeof window !== "undefined" && window.innerWidth <= 1000) {
       setOpenSubMenu(openSubMenu === index ? null : index);
     }
   };
 
-  const closeAllMenus = () => {
-    setOpenMenu(false);
+  const handleLinkClick = () => {
+    closeMenu();
     setOpenSubMenu(null);
   };
 
   return (
-    <nav className="barNavigation">
-      <div className={`menuToggle ${openMenu ? "" : ""}`} onClick={toggleMenu}>
-        <div></div>
-        <div></div>
-        <div></div>
-      </div>
+    <aside className={`sidebarNavigation ${openMenu ? "active" : ""}`}>
+      <nav className="barNavigation">
+        <ul>
+          <li className={`subMenu ${isActive(["/"]) ? "active" : ""}`}>
+            <Link href="/" className="links" onClick={handleLinkClick}>
+              <span>Panel de Control</span>
+            </Link>
+          </li>
 
-      <ul className={openMenu ? "active" : ""}>
-        <li
-          className={`subMenu
-          ${isActive(["/"]) ? "active" : ""}
-          `}
-          onClick={toggleMenu}
-        >
-          <Link
-            href={withPeriodo("/")}
-            className="links"
-            onClick={(e) => {
-              e.stopPropagation();
-              closeAllMenus();
-            }}
+          <li
+            className={`subMenu ${openSubMenu === 1 ? "open" : ""} ${isActive(["/inventory", "/create"]) ? "active" : ""}`}
           >
-            <span>Panel de Control</span>
-          </Link>
-        </li>
-        <li
-          className={`subMenu
-          ${isActive(["/inventory"]) ? "active" : ""}
-          `}
-          onClick={toggleMenu}
-        >
-          <Link
-            href={withPeriodo("/inventory")}
-            className="links"
-            onClick={(e) => {
-              e.stopPropagation();
-              closeAllMenus();
-            }}
-          >
-            <span>Inventario</span>
-          </Link>
-        </li>
-        {/* <li className="subMenu" onClick={toggleMenu}>
-          <ChangePasswordButton />
-        </li> */}
-        {/* <li className="subMenu" onClick={toggleMenu}>
-          <LogoutButton />
-        </li> */}
-      </ul>
-    </nav>
+            <span onClick={() => toggleSubMenu(1)}>Inventario</span>
+            <ul>
+              <Link
+                href="/inventory"
+                className="links"
+                onClick={handleLinkClick}
+              >
+                <li>Gestionar Inventario</li>
+              </Link>
+
+              <Link
+                href="/create/products"
+                className="links"
+                onClick={handleLinkClick}
+              >
+                <li>Crear producto</li>
+              </Link>
+
+              <Link
+                href="/create/productType"
+                className="links"
+                onClick={handleLinkClick}
+              >
+                <li>Crear Categoria</li>
+              </Link>
+
+              <Link
+                href="/create/unit"
+                className="links"
+                onClick={handleLinkClick}
+              >
+                <li>Crear Unidad de medida</li>
+              </Link>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </aside>
   );
 }
 //IO
