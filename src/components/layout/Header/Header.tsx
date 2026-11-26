@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import header from "./Header.module.css";
 import HeaderNavigation from "./HeaderNavigation";
 
 export default async function Header() {
+  const cookieStore = await cookies();
+
   let role: number = 1;
-  let userName: string = "Usuario UNAM";
+  const userName: string = cookieStore.get("userName")?.value ?? "";
 
   return (
     <>
