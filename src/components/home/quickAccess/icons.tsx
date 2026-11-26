@@ -55,7 +55,7 @@ export const TagIcon = () => (
       fill="url(#tagGrad)"
       transform="rotate(15 24 24)"
     />
-    <circle cx="18" cy="18" r="3" fill="#ffffff" />
+    <circle cx="21" cy="16" r="3" fill="#ffffff" />
   </svg>
 );
 
@@ -119,10 +119,8 @@ export const NewProductIcon = () => (
         <stop offset="100%" stopColor="#be185d" />
       </linearGradient>
     </defs>
-    {/* Caja 3D / Producto */}
     <path d="M24 6L8 14v20l16 8 16-8V14L24 6z" fill="url(#newProdGrad)" />
     <path d="M24 6l16 8-16 8-16-8 16-8z" fill="#ffffff" opacity="0.25" />
-    {/* Círculo de añadir con signo + */}
     <circle cx="34" cy="34" r="9" fill="#ffffff" />
     <circle cx="34" cy="34" r="8" fill="url(#newProdGrad)" />
     <path

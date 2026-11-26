@@ -7,7 +7,9 @@
   background: #ffffff;
   border: 1px solid #e2e8f0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
   position: relative;
   overflow: hidden;
   width: 350px;
@@ -18,7 +20,6 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
 }
 
-/* Header */
 .header {
   display: flex;
   align-items: center;
@@ -26,7 +27,10 @@
 }
 
 .title {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
   color: #64748b;
@@ -43,21 +47,22 @@
   color: #0867ed;
 }
 
-/* Body */
 .body {
   margin: 0.8rem 0;
 }
 
 .value {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 2.2rem;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.03em;
 }
 
-/* Skeleton Loading */
 .skeleton {
   width: 70px;
   height: 38px;
@@ -68,8 +73,12 @@
 }
 
 @keyframes loading {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .errorText {
@@ -77,11 +86,10 @@
   color: #ef4444;
 }
 
-/* Footer / Acciones */
 .footer {
-  padding-top: 0.75rem;
-  border-top: 1px solid #f1f5f9;
-  margin-top: 0.25rem;
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.25rem;
 }
 
 .actionLink,
@@ -92,8 +100,10 @@
   background: transparent;
   border: none;
   padding: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.825rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-weight: 600;
   color: #0867ed;
   cursor: pointer;
@@ -117,7 +127,6 @@
   transform: translateX(3px);
 }
 
-/* Variantes de color */
 .warning .iconWrapper {
   background: #fef3c7;
   color: #d97706;
@@ -131,4 +140,14 @@
 .success .iconWrapper {
   background: #dcfce7;
   color: #16a34a;
+}
+
+@media (max-width: 900px) {
+  .card {
+    width: 100%;
+  }
+
+  .footer {
+    visibility: hidden;
+  }
 }

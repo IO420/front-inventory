@@ -143,3 +143,9 @@
 .pink:hover {
   background-color: #fbcfe8;
 }
+
+@media (max-width: 900px) {
+  .card {
+    max-width: 100%;
+  }
+}

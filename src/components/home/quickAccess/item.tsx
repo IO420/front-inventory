@@ -1,11 +1,11 @@
 import { QuickAccessItem } from "./QuickAccessCard";
-import { 
-  POSIcon, 
-  InventoryIcon, 
-  TagIcon, 
-  BookIcon, 
-  ReportsIcon, 
-  NewProductIcon
+import {
+  POSIcon,
+  InventoryIcon,
+  TagIcon,
+  BookIcon,
+  ReportsIcon,
+  NewProductIcon,
 } from "./icons";
 
 export const quickAccessItems: QuickAccessItem[] = [
@@ -24,20 +24,20 @@ export const quickAccessItems: QuickAccessItem[] = [
     href: "/inventory",
     variant: "green",
   },
-    {
+  {
     id: "products",
     title: "Crear Productos",
     icon: <NewProductIcon />,
-    href: "/inventory",
+    href: "/create/products",
     variant: "pink",
   },
-  // {
-  //   id: "labels",
-  //   title: "Crear Etiquetas",
-  //   icon: <TagIcon />,
-  //   href: "/dashboard/labels",
-  //   variant: "purple",
-  // },
+  {
+    id: "labels",
+    title: "Crear Categorias",
+    icon: <TagIcon />,
+    href: "/create/productType",
+    variant: "purple",
+  },
   // {
   //   id: "monographs",
   //   title: "Monografías",
