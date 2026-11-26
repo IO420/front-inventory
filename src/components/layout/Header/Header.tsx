@@ -1,14 +1,19 @@
+import { cookies } from "next/headers";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { cookies } from "next/headers";
 import header from "./Header.module.css";
 import HeaderNavigation from "./HeaderNavigation";
 
-export default async function Header() {
+async function UserSection() {
   const cookieStore = await cookies();
+  const userName = cookieStore.get("userName")?.value ?? "";
 
+  return <span className={header.userName}>{userName}</span>;
+}
+
+export default async function Header() {
   let role: number = 1;
-  const userName: string = cookieStore.get("userName")?.value ?? "";
 
   return (
     <>
@@ -29,7 +34,9 @@ export default async function Header() {
         </div>
 
         <div className={header.rightSection}>
-          <span className={header.userName}>{userName}</span>
+          <Suspense fallback={<span className={header.userName}>Loading</span>}>
+            <UserSection />
+          </Suspense>
         </div>
       </header>
     </>
