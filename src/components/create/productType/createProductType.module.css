@@ -1,0 +1,250 @@
+.sectionCard {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  inset: 0;
+  overflow-y: auto;
+  z-index: 60;
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgb(15 35 65 / 12%);
+  color: #17243b;
+  z-index: 1;
+}
+
+.closeCardButton {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid #dfe5ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #536176;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+  z-index: 2;
+}
+
+.closeCardButton:hover:not(:disabled) {
+  background: #f2f5f9;
+  color: #17243b;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 32px 15px;
+  border-bottom: 1px solid #edf0f5;
+  background: linear-gradient(120deg, #fff 60%, #f4f8ff);
+}
+
+.headerInfo {
+  padding-right: 68px;
+}
+
+.header h2 {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.header p {
+  margin: 0;
+  color: #78869a;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.form {
+  padding: 26px 32px 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.field label {
+  color: #29364b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field label span,
+.footer p span {
+  color: #d94242;
+}
+
+.field input {
+  width: 100%;
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid #dfe5ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #233149;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field input::placeholder {
+  color: #a0aaba;
+}
+
+.field input:focus {
+  border-color: #2875d2;
+  box-shadow: 0 0 0 3px rgb(40 117 210 / 10%);
+}
+
+.helperRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.field small {
+  color: #8793a5;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.counter {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #f2d0d0;
+  border-radius: 9px;
+  background: #fff5f5;
+  color: #b52e36;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 -32px;
+  padding: 18px 32px;
+  border-top: 1px solid #edf0f5;
+  background: #fcfdff;
+}
+
+.footer p {
+  margin: 0;
+  color: #8390a2;
+  font-size: 11px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cancelButton,
+.submitButton {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.cancelButton {
+  border: 1px solid #dfe5ed;
+  background: #fff;
+  color: #536176;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: #f2f5f9;
+}
+
+.submitButton {
+  border: 1px solid #1459ad;
+  background: #1765c5;
+  color: #fff;
+  box-shadow: 0 3px 8px rgb(23 101 197 / 16%);
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #1055a9;
+}
+
+.submitButton span {
+  font-size: 15px;
+}
+
+.cancelButton:disabled,
+.submitButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 540px) {
+  .header {
+    padding: 46px 20px 20px;
+  }
+
+  .headerInfo {
+    padding-right: 0;
+  }
+
+  .headerIcon {
+    display: none;
+  }
+
+  .form {
+    padding: 22px 20px 0;
+  }
+
+  .footer {
+    margin: 0 -20px;
+    padding: 16px 20px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
