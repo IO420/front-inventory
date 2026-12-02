@@ -221,7 +221,7 @@
 
 @media (max-width: 540px) {
   .header {
-    padding: 46px 20px 20px;
+    padding: 15px;
   }
 
   .headerInfo {
@@ -233,7 +233,7 @@
   }
 
   .form {
-    padding: 22px 20px 0;
+    padding: 15px 15px 0;
   }
 
   .footer {

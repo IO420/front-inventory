@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { SubmitEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createProductTypeAction } from "@/app/create/productType/createProductTypeAction";
 import { ProductType } from "@/types/product";
 
 import styles from "./createProductType.module.css";
+import { createProductTypeAction } from "@/actions/productType/createProductTypeAction";
 
 interface CreateProductTypeProps {
   onSuccess?: (createdType: ProductType) => void;
@@ -22,7 +22,7 @@ export default function CreateProductType({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
@@ -79,7 +79,7 @@ export default function CreateProductType({
             onClick={onClose}
             disabled={loading}
           >
-            ✕ Cerrar
+            ✕
           </button>
         )}
 
