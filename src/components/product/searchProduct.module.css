@@ -26,6 +26,7 @@
 
 .togleContainer {
   width: 100%;
+  position: relative;
 }
 
 .searchBarWrapper {

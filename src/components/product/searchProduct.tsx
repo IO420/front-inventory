@@ -3,11 +3,13 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { tableProduct } from "@/components/product/columns";
-import DataGrid from "@/components/Table/Grid/Table";
-import styles from "./searchProduct.module.css";
-import Image from "next/image";
-import InventoryEntryCard from "./card";
 import { Product } from "@/types/product";
+import { registerInventoryEntryAction } from "@/actions/inventory/registerInventoryEntry";
+import { InventoryEntryData } from "@/types/inventory";
+import DataGrid from "@/components/Table/Grid/Table";
+import Image from "next/image";
+import styles from "./searchProduct.module.css";
+import InventoryEntryCard from "../inventory/InventoryEntryCard";
 
 interface SearchProductProps {
   initialProducts: Product[];
@@ -38,6 +40,24 @@ export default function SearchProduct({
   }
 
   const handleTransferClick = async (row: Product) => {};
+
+  async function handleInventoryEntry(data: InventoryEntryData) {
+    const result = await registerInventoryEntryAction(data);
+
+    if (!result.success) {
+      if (result.status === 401) {
+        router.push("/login");
+        return;
+      }
+      const message = Array.isArray(result.error)
+        ? result.error.join(", ")
+        : result.error;
+      throw new Error(message);
+    }
+
+    setShowCreateProduct(false);
+    router.refresh();
+  }
 
   return (
     <>
@@ -86,10 +106,12 @@ export default function SearchProduct({
       </section>
 
       {showCreateProduct && (
-        <InventoryEntryCard
-          onClose={() => setShowCreateProduct(false)}
-          onSubmit={()=>{}}
-        />
+        <section style={{ position: "absolute", top: "0", width: "100%" }}>
+          <InventoryEntryCard
+            onClose={() => setShowCreateProduct(false)}
+            onSubmit={handleInventoryEntry}
+          />
+        </section>
       )}
     </>
   );

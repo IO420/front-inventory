@@ -162,7 +162,6 @@ export default function StepWizard({
           </div>
         </header>
 
-        {/* Navegación dinámica generada según la cantidad de pasos */}
         <nav className={styles.stepperNav} aria-label="Pasos del formulario">
           {steps.map((step, index) => {
             const isActive = currentStepIndex === index;
@@ -207,7 +206,6 @@ export default function StepWizard({
               </div>
             </div>
 
-            {/* Contenido inyectado del paso actual */}
             {activeStep.content}
           </div>
 
@@ -241,7 +239,6 @@ export default function StepWizard({
                   disabled={isBusy}
                 >
                   {validating ? "Validando..." : "Siguiente paso"}
-                  {!validating && <span aria-hidden="true"></span>}
                 </button>
               ) : (
                 <button

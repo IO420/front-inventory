@@ -1,22 +1,22 @@
 import SearchProduct from "./searchProduct";
 import styles from "./searchProduct.module.css";
-import { envConfig } from "@/actions/config";
 import { apiServerRequest } from "@/actions/apiConfig/config";
-import { Product } from "@/types/product";
+import type { Product } from "@/types/product";
 
 async function fetchProducts(query: string): Promise<Product[]> {
-  if (!query) return [];
+  const cleanQuery = query.trim();
+  if (!cleanQuery) return [];
 
-  try {
-    const response = await apiServerRequest(
-      `${envConfig.apiUrl}/inventory/search/${encodeURIComponent(query)}`,
-    );
+  const response = await apiServerRequest<Product[]>(
+    `/inventory/search/${encodeURIComponent(cleanQuery)}`,
+  );
 
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching products with Axios:", error);
+  if (!response.success || !response.data) {
+    console.error("Error fetching products:", response.error);
     return [];
   }
+
+  return response.data;
 }
 
 export default async function SectionProduct(props: {

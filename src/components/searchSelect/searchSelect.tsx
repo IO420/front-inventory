@@ -204,7 +204,7 @@ export default function SearchSelect({
             disabled={disabled}
             aria-label="Quitar selección"
           >
-            ×
+            x
           </button>
         </div>
       ) : (
