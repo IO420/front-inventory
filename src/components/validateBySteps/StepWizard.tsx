@@ -10,10 +10,14 @@ export interface WizardStep {
   description?: string;
   content: ReactNode;
 
-  //Validate function, its use to validate before to go to the next step, 
+  //Validate function, its use to validate before to go to the next step,
   // return string if ist false
   // return null | undefind if ist true
-  validate?: () => string | null | undefined | Promise<string | null | undefined>;
+  validate?: () =>
+    | string
+    | null
+    | undefined
+    | Promise<string | null | undefined>;
 }
 
 export interface StepWizardProps {
@@ -79,7 +83,8 @@ export default function StepWizard({
     }
   };
 
-  const handleNextStep = async () => {
+  const handleNextStep = async (e?: React.MouseEvent<HTMLButtonElement>) => {
+    e?.preventDefault();
     const isValid = await runValidation(currentStepIndex);
     if (!isValid) return;
 
@@ -131,7 +136,7 @@ export default function StepWizard({
       setError(
         err instanceof Error
           ? err.message
-          : "Ocurrió un error al procesar la solicitud."
+          : "Ocurrió un error al procesar la solicitud.",
       );
     }
   };
@@ -146,7 +151,7 @@ export default function StepWizard({
             onClick={onClose}
             disabled={isBusy}
           >
-            ✕ Cerrar
+            ✕
           </button>
         )}
 
@@ -223,22 +228,24 @@ export default function StepWizard({
                   onClick={handlePrevStep}
                   disabled={isBusy}
                 >
-                  ← Anterior
+                  Anterior
                 </button>
               )}
 
               {!isLastStep ? (
                 <button
+                  key="next-step-btn"
                   type="button"
                   className={styles.submitButton}
                   onClick={handleNextStep}
                   disabled={isBusy}
                 >
                   {validating ? "Validando..." : "Siguiente paso"}
-                  {!validating && <span aria-hidden="true">→</span>}
+                  {!validating && <span aria-hidden="true"></span>}
                 </button>
               ) : (
                 <button
+                  key="submit-step-btn"
                   type="submit"
                   className={styles.submitButton}
                   disabled={isBusy}

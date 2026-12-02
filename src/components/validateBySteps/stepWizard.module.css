@@ -11,7 +11,6 @@
 .card {
   position: relative;
   width: 100%;
-  margin: auto;
   overflow: hidden;
   background: #fff;
   border: 1px solid #e5eaf1;
@@ -19,6 +18,7 @@
   box-shadow: 0 12px 36px rgb(15 35 65 / 12%);
   color: #17243b;
   z-index: 1;
+  top: 0;
 }
 
 .closeCardButton {
