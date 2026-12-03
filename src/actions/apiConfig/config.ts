@@ -2,6 +2,7 @@
 
 import axios, { AxiosRequestConfig } from "axios";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { envConfig } from "../config";
 
 const apiClient = axios.create({
@@ -59,17 +60,15 @@ export async function apiServerRequest<T = any>(
     };
   } catch (error: any) {
     const status = error.response?.status;
-    const cookieStore = await cookies();
 
     if (status === 401) {
-      cookieStore.delete("authToken");
-      cookieStore.delete("user");
+      try {
+        const cookieStore = await cookies();
+        cookieStore.set("authToken", "", { path: "/", maxAge: 0 });
+        cookieStore.set("user", "", { path: "/", maxAge: 0 });
+      } catch {}
 
-      return {
-        success: false,
-        status: 401,
-        error: "Sesión expirada o no autorizada.",
-      };
+      redirect(envConfig.login || "/login");
     }
 
     return {
