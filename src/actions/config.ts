@@ -15,6 +15,7 @@ export const envConfig = {
   apiUrl,
   login,
   node: process.env.NODE_ENV,
+  domain: process.env.NEXT_PUBLIC_DOMAIN,
   protocol: parsedApiUrl.protocol.replace(":", ""),
   hostname: parsedApiUrl.hostname,
   port: parsedApiUrl.port,

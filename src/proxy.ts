@@ -7,14 +7,17 @@ const secretKey = process.env.JWT_SECRET;
 const encodedKey = new TextEncoder().encode(secretKey);
 
 async function isValidToken(token: string): Promise<boolean> {
-  if (!secretKey) return false;
+  if (!secretKey) {
+    console.error("JWT_SECRET ist not defined");
+    return false;
+  }
 
   try {
     await jwtVerify(token, encodedKey, {
       algorithms: ["HS256"],
     });
     return true;
-  } catch {
+  } catch (error) {
     return false;
   }
 }
@@ -22,11 +25,28 @@ async function isValidToken(token: string): Promise<boolean> {
 export async function proxy(request: NextRequest) {
   const token = request.cookies.get("authToken")?.value;
   const loginUrl = envConfig.login;
+  const isProduction = envConfig.node === "production";
 
   if (!token || !(await isValidToken(token))) {
     const response = NextResponse.redirect(new URL(loginUrl, request.url));
-    response.cookies.set("authToken", "", { path: "/", maxAge: 0 });
-    response.cookies.set("user", "", { path: "/", maxAge: 0 });
+
+    const clearOptions = {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: "lax" as const,
+      ...(isProduction && envConfig.domain ? { domain: envConfig.domain } : {}),
+      path: "/",
+      maxAge: 0,
+    };
+
+    response.cookies.set("authToken", "", clearOptions);
+    response.cookies.set("userName", "", clearOptions);
+
+    if (isProduction && envConfig.domain) {
+      response.cookies.set("authToken", "", { path: "/", maxAge: 0 });
+      response.cookies.set("userName", "", { path: "/", maxAge: 0 });
+    }
+
     return response;
   }
 
@@ -36,4 +56,3 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: ["/", "/create/products", "/create/productType", "/inventory"],
 };
-//IO
