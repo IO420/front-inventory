@@ -8,7 +8,7 @@ const encodedKey = new TextEncoder().encode(secretKey);
 
 async function isValidToken(token: string): Promise<boolean> {
   if (!secretKey) {
-    console.error("JWT_SECRET ist not defined");
+    console.error("JWT_SECRET is not defined");
     return false;
   }
 
@@ -17,57 +17,36 @@ async function isValidToken(token: string): Promise<boolean> {
       algorithms: ["HS256"],
     });
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 }
 
 export async function proxy(request: NextRequest) {
   const token = request.cookies.get("authToken")?.value;
-  const loginUrl = envConfig.login;
-
-  if (!loginUrl) {
-    throw new Error("NEXT_PUBLIC_LOGIN not defined");
-  }
 
   if (!token || !(await isValidToken(token))) {
-    const response = NextResponse.redirect(new URL(loginUrl, request.url));
-    const isHttps = request.nextUrl.protocol === "https:";
-    const cookieDomain = envConfig.domain;
+    const response = NextResponse.redirect(
+      new URL(envConfig.login, request.url),
+    );
 
-    if (cookieDomain) {
-      response.cookies.set("authToken", "", {
-        path: "/",
-        domain: cookieDomain,
-        maxAge: 0,
-        httpOnly: true,
-        secure: isHttps,
-        sameSite: "lax",
-      });
-      response.cookies.set("userName", "", {
-        path: "/",
-        domain: cookieDomain,
-        maxAge: 0,
-        httpOnly: true,
-        secure: isHttps,
-        sameSite: "lax",
-      });
-    }
+    const host = request.headers.get("host") || request.nextUrl.hostname;
+    const isLocalhost =
+      host.includes("localhost") || host.startsWith("127.0.0.1");
 
-    response.cookies.set("authToken", "", {
+    const cookieDomain = isLocalhost ? undefined : envConfig.domain;
+
+    const clearOptions = {
       path: "/",
+      ...(cookieDomain ? { domain: cookieDomain } : {}),
       maxAge: 0,
       httpOnly: true,
-      secure: isHttps,
-      sameSite: "lax",
-    });
-    response.cookies.set("userName", "", {
-      path: "/",
-      maxAge: 0,
-      httpOnly: true,
-      secure: isHttps,
-      sameSite: "lax",
-    });
+      secure: !isLocalhost,
+      sameSite: "lax" as const,
+    };
+
+    response.cookies.set("authToken", "", clearOptions);
+    response.cookies.set("userName", "", clearOptions);
 
     return response;
   }
