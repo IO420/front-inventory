@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ProductDetailResponse } from "@/types/product";
 import styles from "./productDetail.module.css";
 import Image from "next/image";
+import DataGrid from "@/components/Table/Grid/Table";
+import { batchColumns, BatchTableRow } from "./batchColumns";
+import {
+  updateInventoryBatchesAction,
+  UpdateBatchPayload,
+} from "@/actions/inventory/updateInventoryBatches";
 
 interface ProductDetailViewProps {
   detail: ProductDetailResponse;
@@ -17,8 +23,8 @@ export default function ProductDetailView({
 }: ProductDetailViewProps) {
   const router = useRouter();
   const { product, batches } = detail;
-
-  if (!product) return null;
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveSuccess, setSaveSuccess] = useState(false);
 
   const handleClose = () => {
     if (isModal) {
@@ -36,6 +42,56 @@ export default function ProductDetailView({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isModal]);
+
+  const batchRows: BatchTableRow[] = useMemo(
+    () =>
+      batches.map((batch) => ({
+        ...batch,
+        unit_cost: Number(batch.unit_cost) / 100,
+        supplier_name: batch.supplier?.name || "Sin proveedor",
+        stock_summary: `${batch.remaining_quantity} / ${batch.initial_quantity}`,
+      })),
+    [batches],
+  );
+
+  const handleSaveBatches = async (changes: Partial<BatchTableRow>[]) => {
+    setSaveError(null);
+    setSaveSuccess(false);
+
+    const payload: UpdateBatchPayload[] = changes
+      .filter((item) => item.id_batch !== undefined)
+      .map((item) => ({
+        id_batch: Number(item.id_batch),
+        ...(item.unit_cost !== undefined && {
+          unit_cost: Math.round(Number(item.unit_cost) * 100),
+        }),
+        ...(item.ubication !== undefined && {
+          ubication: item.ubication,
+        }),
+      }));
+
+    if (payload.length === 0) return;
+
+    const result = await updateInventoryBatchesAction(payload);
+
+    if (!result.success) {
+      if (result.status === 401) {
+        router.push("/login");
+        return;
+      }
+      setSaveError(
+        Array.isArray(result.error)
+          ? result.error.join(", ")
+          : result.error || "No se pudieron guardar los cambios.",
+      );
+      return;
+    }
+
+    setSaveSuccess(true);
+    router.refresh();
+  };
+
+  if (!product) return null;
 
   const isLowStock = detail.quantity <= detail.minimum_stock;
 
@@ -119,49 +175,51 @@ export default function ProductDetailView({
             <span className={styles.sectionBadge}>{batches.length}</span>
             <div>
               <h3>Lotes registrados en sucursal</h3>
-              <p>Desglose de existencias activas, costos y proveedores</p>
+              <p>
+                Haz clic en el costo unitario o ubicación de un lote para
+                editarlo
+              </p>
             </div>
           </div>
 
-          <div className={styles.tableWrapper}>
-            {batches.length === 0 ? (
-              <div className={styles.emptyBatches}>
-                No hay lotes registrados para este producto.
-              </div>
-            ) : (
-              <table className={styles.batchTable}>
-                <thead>
-                  <tr>
-                    <th>Lote</th>
-                    <th>Proveedor</th>
-                    <th>Disponible / Inicial</th>
-                    <th>Costo unitario</th>
-                    <th>Ubicación</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {batches.map((batch) => (
-                    <tr key={batch.id_batch}>
-                      <td>
-                        <strong>#{batch.id_batch}</strong>
-                      </td>
-                      <td>{batch.supplier?.name || "Sin proveedor"}</td>
-                      <td>
-                        {batch.remaining_quantity} / {batch.initial_quantity}
-                      </td>
-                      <td>
-                        $
-                        {Number(batch.unit_cost).toLocaleString("es-MX", {
-                          minimumFractionDigits: 2,
-                        })}
-                      </td>
-                      <td>{batch.ubication || "-"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
+          {saveError && (
+            <p
+              style={{
+                color: "#b52e36",
+                fontSize: "12px",
+                marginBottom: "8px",
+              }}
+            >
+              {saveError}
+            </p>
+          )}
+          {saveSuccess && (
+            <p
+              style={{
+                color: "#15803d",
+                fontSize: "12px",
+                marginBottom: "8px",
+              }}
+            >
+              Cambios guardados correctamente.
+            </p>
+          )}
+
+          <DataGrid
+            columns={batchColumns}
+            data={batchRows}
+            idField="id_batch"
+            setActiveInput={() => {}}
+            onSave={handleSaveBatches}
+            activeEditButton={true}
+            rightEditButton={true}
+            lockSavedData={true}
+            emptyMessage="No hay lotes registrados para este producto."
+            pagination={true}
+            rowsPerPage={5}
+            fontSize="12px"
+            width="100%"
+          />
         </div>
       </div>
 
@@ -191,3 +249,4 @@ export default function ProductDetailView({
 
   return <section className={styles.pageContainer}>{cardContent}</section>;
 }
+//IO

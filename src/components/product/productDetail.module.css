@@ -75,9 +75,7 @@
   width: 68px;
   height: 68px;
   flex-shrink: 0;
-  border: 1px solid #e2e8f0;
   border-radius: 12px;
-  background: #f8faff;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -225,46 +223,6 @@
   margin: 2px 0 0;
   color: #78869a;
   font-size: 12px;
-}
-
-.tableWrapper {
-  border: 1px solid #e5eaf1;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.batchTable {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-
-.batchTable th {
-  padding: 10px 14px;
-  text-align: left;
-  background: #f8faff;
-  color: #536176;
-  font-size: 11px;
-  font-weight: 700;
-  border-bottom: 1px solid #e5eaf1;
-}
-
-.batchTable td {
-  padding: 11px 14px;
-  border-bottom: 1px solid #edf0f5;
-  color: #233149;
-}
-
-.batchTable tr:last-child td {
-  border-bottom: none;
-}
-
-.emptyBatches {
-  padding: 20px;
-  text-align: center;
-  color: #78869a;
-  font-size: 13px;
-  background: #fafcff;
 }
 
 .footer {
