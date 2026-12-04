@@ -15,6 +15,13 @@ export const tableProduct = (
   },
   { key: "name", label: "Producto", align: "start", editable: false },
   {
+    key: "brand",
+    label: "Marca",
+    align: "center",
+    editable: false,
+    width: "20%",
+  },
+  {
     key: "location",
     label: "Ubicacion",
     align: "center",
@@ -27,13 +34,6 @@ export const tableProduct = (
     align: "center",
     editable: false,
     width: "100px",
-  },
-  {
-    key: "brand",
-    label: "Marca",
-    align: "center",
-    editable: false,
-    width: "20%",
   },
   {
     key: "price",
@@ -54,7 +54,10 @@ export const tableProduct = (
 
       return (
         <button
-          onClick={() => onTransferClick(row)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onTransferClick(row);
+          }}
           disabled={disabled}
           style={{
             background: "#2563eb",

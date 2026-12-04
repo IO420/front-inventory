@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Column, EditableRow } from "../interfaceTable";
 import styles from "../table.module.css";
 import CellEditable from "./Cell/CellEditable";
@@ -23,6 +22,8 @@ type Props<T extends EditableRow> = {
   isCellEditable: (row: T, rowIndex: number, key: keyof T) => boolean;
   handleChange: (rowId: T[keyof T], key: keyof T, value: string) => void;
   setActiveInput: React.Dispatch<React.SetStateAction<ActiveInput<T>>>;
+
+  onRowClick?: (row: T) => void;
 };
 
 function getTextColorForBackground(hex: string): string {
@@ -44,6 +45,7 @@ export default function TableBody<T extends EditableRow>({
   isCellEditable,
   handleChange,
   setActiveInput,
+  onRowClick,
 }: Props<T>) {
   return (
     <div className={styles.body}>
@@ -65,6 +67,7 @@ export default function TableBody<T extends EditableRow>({
             <div
               key={rowIndex}
               className={styles.row}
+              onClick={() => onRowClick?.(row)}
               style={{
                 gridTemplateColumns: gridColumns,
                 backgroundColor: rowBackground,

@@ -72,6 +72,8 @@ export interface DataGridProps<T> {
   total?: number;
   // hasDrafts?: boolean;
   // initialChanges?: Partial<T>[];
+
+  onRowClick?: (row: T) => void;
 }
 
 export type EditableRow = {

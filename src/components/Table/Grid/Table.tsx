@@ -40,6 +40,7 @@ export default function DataGrid<T extends EditableRow>({
   total,
   // hasDrafts = false,
   // initialChanges
+  onRowClick,
 }: DataGridProps<T>) {
   const [originalData, setOriginalData] = useState<T[]>(data);
   const [newData, setNewData] = useState<T[]>(data);
@@ -318,6 +319,7 @@ export default function DataGrid<T extends EditableRow>({
         isCellEditable={isCellEditable}
         handleChange={handleChange}
         setActiveInput={setActiveInput}
+        onRowClick={onRowClick}
       />
 
       {pagination && (

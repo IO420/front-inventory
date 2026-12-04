@@ -59,6 +59,11 @@ export default function SearchProduct({
     router.refresh();
   }
 
+  const handleRowClick = (row: Product) => {
+    if (!row.id_product) return;
+    router.push(`/inventory/${row.id_product}`);
+  };
+
   return (
     <>
       <form className={styles.form} onSubmit={handleSubmit}>
@@ -102,6 +107,7 @@ export default function SearchProduct({
           width="100%"
           activeAddButton={true}
           onAddRow={() => setShowCreateProduct(true)}
+          onRowClick={handleRowClick}
         />
       </section>
 
