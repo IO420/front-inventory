@@ -335,17 +335,6 @@
     border-right: none;
   }
 
-  .cell:first-child {
-    width: 100%;
-    font-size: 16px;
-    font-weight: 700;
-    color: #0f172a;
-  }
-
-  .cell:first-child::before {
-    display: none;
-  }
-
   .cell:not(:first-child) {
     display: inline-flex;
     width: fit-content;
@@ -381,8 +370,20 @@
   }
 
   /*Styles labels*/
+
+  .cell[data-field="producto"] {
+    width: 100%;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .cell[data-field="producto"]::before {
+    display: none;
+  }
+
   .cell[data-field="ubicacion"] {
-    background-color: #e0f2fe ;
+    background-color: #e0f2fe;
   }
 
   .cell[data-field="ubicacion"]::before {
@@ -416,7 +417,7 @@
   }
 
   .cell[data-field="marca"] {
-    background-color: #ffedd5 ;
+    background-color: #ffedd5;
   }
 
   .cell[data-field="marca"]::before {

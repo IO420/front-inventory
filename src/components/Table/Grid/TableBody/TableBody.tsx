@@ -3,6 +3,7 @@ import { Column, EditableRow } from "../interfaceTable";
 import styles from "../table.module.css";
 import CellEditable from "./Cell/CellEditable";
 import CellNotEditable from "./Cell/CellNotEditable";
+import SmoothImage from "./Cell/SmoothImage";
 
 export interface ActiveInput<T extends EditableRow> {
   rowIndex: number;
@@ -84,13 +85,11 @@ export default function TableBody<T extends EditableRow>({
 
                 if (col.image) {
                   return (
-                    <div key={colIndex} className={`${styles.img}`}>
-                      <Image
+                    <div key={colIndex} className={styles.img}>
+                      <SmoothImage
                         src={`${row[col.key] || "/book.png"}`}
                         alt="image"
-                        fill
-                        objectFit="contain"
-                      ></Image>
+                      />
                     </div>
                   );
                 }
