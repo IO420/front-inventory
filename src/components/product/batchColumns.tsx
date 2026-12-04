@@ -30,7 +30,7 @@ export const batchColumns: Column<BatchTableRow>[] = [
   },
   {
     key: "ubication",
-    label: "Ubicación",
+    label: "Locacion",
     align: "center",
     editable: true,
     width: "120px",

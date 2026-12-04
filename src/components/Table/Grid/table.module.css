@@ -317,13 +317,17 @@
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
-    padding: 8px 45px 8px 77px;
+    padding: 8px;
     gap: 8px;
 
     border-bottom: none;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     min-height: 85px;
+  }
+
+  .row:has(.img) {
+    padding: 8px 45px 8px 77px;
   }
 
   .cell {
@@ -335,7 +339,14 @@
     border-right: none;
   }
 
-  .cell:not(:first-child) {
+  .cell:not(
+    [data-field="producto"],
+    [data-field="proveedor"],
+    [data-field="disp. / inicial"],
+    [data-field="costo unit."],
+    [data-field="fecha ingreso"],
+    [data-field="locacion"]
+  ) {
     display: inline-flex;
     width: fit-content;
     background-color: #f1f5f9;
@@ -346,7 +357,7 @@
     color: #475569;
   }
 
-  .cell:not(:first-child)::before {
+  .cell:not([data-field="producto"])::before {
     content: attr(data-label) ": ";
     font-weight: 700;
     color: #1e4d6b;
@@ -371,6 +382,14 @@
 
   /*Styles labels*/
 
+  .cell[data-field="select"],
+  .cell[data-field="proveedor"],
+  .cell[data-field="disp. / inicial"],
+  .cell[data-field="costo unit."],
+  .cell[data-field="fecha ingreso"] {
+    width: 100%;
+  }
+
   .cell[data-field="producto"] {
     width: 100%;
     font-size: 16px;
@@ -380,6 +399,18 @@
 
   .cell[data-field="producto"]::before {
     display: none;
+  }
+
+  .cell[data-field="select"]::before,
+  .cell[data-field="proveedor"]::before,
+  .cell[data-field="disp. / inicial"]::before,
+  .cell[data-field="costo unit."]::before,
+  .cell[data-field="fecha ingreso"]::before,
+  .cell[data-field="locacion"]::before {
+    color: #292929;
+    text-align: start;
+    min-width: 100px;
+    font-size: 12px;
   }
 
   .cell[data-field="ubicacion"] {
@@ -465,5 +496,9 @@
     height: 100%;
     border-bottom: none;
     background-color: #fff;
+  }
+
+  .input {
+    text-align: center !important;
   }
 }

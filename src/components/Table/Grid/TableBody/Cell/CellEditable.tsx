@@ -39,6 +39,7 @@ export default function CellEditable<T extends EditableRow>({
       className={styles.cell}
       style={{ position: "relative" }}
       data-label={col.label}
+      data-field={"select"}
     >
       {col.type === "select" ? (
         <SelectTable
