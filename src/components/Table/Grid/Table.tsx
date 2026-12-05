@@ -50,6 +50,11 @@ export default function DataGrid<T extends EditableRow>({
 
   const [currentPage, setCurrentPage] = useState(1);
 
+  //this use effect help to restart the current page
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filters, hideRows, data]);
+
   useEffect(() => {
     if (changes.length === 0) {
       setNewData(data);
