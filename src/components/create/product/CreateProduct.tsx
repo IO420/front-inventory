@@ -21,9 +21,11 @@ import {
   uploadProductImageAction,
 } from "@/actions/products/createProductAction";
 import {
+  mapProductFormToInventoryEntry,
   mapProductFormToPayload,
   mapProductImageToFormData,
 } from "./mappers/createProduct";
+import { registerInventoryEntryAction } from "@/actions/inventory/registerInventoryEntry";
 
 interface CreateProductProps {
   idBranch?: number;
@@ -49,7 +51,8 @@ export default function CreateProduct({
     try {
       setLoading(true);
 
-      const payload = mapProductFormToPayload(formData, idBranch);
+      // 1. Crear el producto en el catálogo
+      const payload = mapProductFormToPayload(formData);
       const result = await createProductAction(payload);
 
       if (!result.success) {
@@ -67,6 +70,28 @@ export default function CreateProduct({
       if (formData.image && createdProductId) {
         const imgFormData = mapProductImageToFormData(formData.image);
         await uploadProductImageAction(createdProductId, imgFormData);
+      }
+
+      if (formData.addToInventory && createdProductId) {
+        const entryPayload = mapProductFormToInventoryEntry(
+          formData,
+          createdProductId,
+          idBranch,
+        );
+
+        const entryResult = await registerInventoryEntryAction(entryPayload);
+
+        if (!entryResult.success) {
+          if (entryResult.status === 401) {
+            router.push("/login");
+            return;
+          }
+          const entryError = Array.isArray(entryResult.error)
+            ? entryResult.error.join(", ")
+            : entryResult.error ||
+              "El producto se creó, pero no se pudo ingresar al inventario.";
+          throw new Error(entryError);
+        }
       }
 
       if (onSuccess) onSuccess();

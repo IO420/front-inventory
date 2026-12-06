@@ -4,12 +4,19 @@ export function mapInventoryFormToPayload(
   formData: InventoryFormState,
 ): InventoryEntryData {
   const trimmedSalePrice = formData.salePrice.trim();
+  const trimmedMinStock = formData.minStock.trim();
 
   return {
     productId: Number(formData.selectedProduct!.id),
     quantity: Number(formData.quantity),
-    purchaseCost: Number(formData.purchaseCost),
-    salePrice: trimmedSalePrice !== "" ? Number(trimmedSalePrice) : null,
+    ...(trimmedMinStock !== "" && {
+      minimum_stock: Number(trimmedMinStock),
+    }),
+    purchaseCost: Math.round(Number(formData.purchaseCost || 0) * 100),
+    salePrice:
+      trimmedSalePrice !== ""
+        ? Math.round(Number(trimmedSalePrice) * 100)
+        : null,
     supplierId:
       !formData.showNewSupplier && formData.selectedSupplier
         ? Number(formData.selectedSupplier.id)
@@ -25,4 +32,3 @@ export function mapInventoryFormToPayload(
       : null,
   };
 }
-//IO

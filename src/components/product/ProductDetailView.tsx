@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { ProductDetailResponse } from "@/types/product";
+import type { ProductDetailResponse, ProductType } from "@/types/product";
 import styles from "./productDetail.module.css";
 import Image from "next/image";
 import DataGrid from "@/components/Table/Grid/Table";
@@ -13,15 +13,10 @@ import {
 } from "@/actions/inventory/updateInventoryBatches";
 import { updateProductDetailAction } from "@/actions/inventory/updateProductDetail";
 
-export interface ProductTypeOption {
-  id_product_type?: number;
-  name: string;
-}
-
 interface ProductDetailViewProps {
   detail: ProductDetailResponse;
   isModal: boolean;
-  availableProductTypes?: ProductTypeOption[];
+  availableProductTypes?: ProductType[];
 }
 
 export default function ProductDetailView({
@@ -38,9 +33,7 @@ export default function ProductDetailView({
 
   // Extraer tipos iniciales (soporta tanto arreglo productTypes como productType único)
   const initialTypes = useMemo(() => {
-    const rawList = (product as any)?.productTypes as
-      | ProductTypeOption[]
-      | undefined;
+    const rawList = (product as any)?.productTypes as ProductType[] | undefined;
     if (Array.isArray(rawList) && rawList.length > 0) {
       return rawList.map((t) => t.name);
     }
@@ -61,11 +54,16 @@ export default function ProductDetailView({
   const [productError, setProductError] = useState<string | null>(null);
   const [productSuccess, setProductSuccess] = useState(false);
 
+  const [minimumStock, setMinimumStock] = useState(
+    String(detail?.minimum_stock ?? 0),
+  );
+
   useEffect(() => {
     setName(product?.name || "");
     setSalePrice(String(Number(detail?.sale_price ?? 0) / 100));
+    setMinimumStock(String(detail?.minimum_stock ?? 0));
     setSelectedTypes(initialTypes);
-  }, [product?.name, detail?.sale_price, initialTypes]);
+  }, [product?.name, detail?.sale_price, detail?.minimum_stock, initialTypes]);
 
   const handleClose = () => {
     if (isModal) {
@@ -90,7 +88,6 @@ export default function ProductDetailView({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isModal, isEditingProduct]);
 
-  // --- Manejadores para múltiples Product Types ---
   const handleAddType = (rawValue: string) => {
     const clean = rawValue.trim();
     if (!clean) return;
@@ -111,6 +108,7 @@ export default function ProductDetailView({
   const handleCancelProductEdit = () => {
     setName(product?.name || "");
     setSalePrice(String(Number(detail?.sale_price ?? 0) / 100));
+    setMinimumStock(String(detail?.minimum_stock ?? 0));
     setSelectedTypes(initialTypes);
     setTypeInput("");
     setProductError(null);
@@ -123,6 +121,7 @@ export default function ProductDetailView({
 
     const trimmedName = name.trim();
     const numericPrice = Number(salePrice);
+    const numericMinStock = Number(minimumStock);
 
     if (!trimmedName) {
       setProductError("El nombre del producto no puede estar vacío.");
@@ -131,6 +130,18 @@ export default function ProductDetailView({
 
     if (Number.isNaN(numericPrice) || numericPrice < 0) {
       setProductError("Ingresa un precio de venta válido.");
+      return;
+    }
+
+    if (
+      minimumStock.trim() === "" ||
+      Number.isNaN(numericMinStock) ||
+      numericMinStock < 0 ||
+      !Number.isInteger(numericMinStock)
+    ) {
+      setProductError(
+        "El mínimo requerido debe ser un número entero mayor o igual a 0.",
+      );
       return;
     }
 
@@ -161,7 +172,8 @@ export default function ProductDetailView({
         id_product: detail.id_product,
         id_inventory: detail.id_inventory,
         name: trimmedName,
-        sale_price: Math.round(numericPrice * 100), // <-- Pesos a centavos
+        sale_price: Math.round(numericPrice * 100),
+        minimum_stock: numericMinStock,
         productTypes: productTypesPayload,
       });
 
@@ -239,7 +251,7 @@ export default function ProductDetailView({
 
   if (!product) return null;
 
-  const isLowStock = detail.quantity <= detail.minimum_stock;
+  const isLowStock = detail.quantity <= Number(minimumStock);
 
   // Sugerencias filtradas que aún no han sido seleccionadas
   const filteredSuggestions = availableProductTypes.filter(
@@ -501,7 +513,35 @@ export default function ProductDetailView({
             <strong className={isLowStock ? styles.lowStock : undefined}>
               {detail.quantity} {product.unit?.name}
             </strong>
-            <small>Mínimo requerido: {detail.minimum_stock}</small>
+            {isEditingProduct ? (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  marginTop: "4px",
+                }}
+              >
+                <small>Mínimo:</small>
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  value={minimumStock}
+                  onChange={(e) => setMinimumStock(e.target.value)}
+                  style={{
+                    width: "70px",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    padding: "2px 6px",
+                    borderRadius: "6px",
+                    border: "1px solid #94a3b8",
+                  }}
+                />
+              </div>
+            ) : (
+              <small>Mínimo requerido: {minimumStock}</small>
+            )}
           </div>
 
           <div className={styles.metricBox}>

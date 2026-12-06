@@ -89,6 +89,21 @@ export default function ProductQuantityStep({
         />
         <small>Unidades que ingresarán al inventario.</small>
       </div>
+
+      <div className={styles.field}>
+        <label htmlFor="minStock">Stock mínimo</label>
+        <input
+          id="minStock"
+          type="number"
+          min="0"
+          step="1"
+          value={data.minStock}
+          onChange={(e) => onChange({ minStock: e.target.value })}
+          placeholder="Ej. 5"
+          disabled={disabled}
+        />
+        <small>Nivel mínimo antes de alertar resurtido (opcional).</small>
+      </div>
     </div>
   );
 }

@@ -7,6 +7,7 @@ export interface UpdateProductDetailPayload {
   id_inventory: number;
   name: string;
   sale_price: number;
+  minimum_stock?: number;
   productTypes: Array<{ id_product_type?: number; name: string }>;
 }
 

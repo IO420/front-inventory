@@ -1,14 +1,13 @@
 import type { CreateProductPayload, ProductFormData } from "@/types/product";
+import type { InventoryEntryData } from "@/types/inventory";
 
 export function mapProductFormToPayload(
   formData: ProductFormData,
-  idBranch?: number,
 ): CreateProductPayload {
   const trimmedSku = formData.sku.trim();
   const trimmedDescription = formData.description.trim();
-  const trimmedSalePrice = formData.salePrice.trim();
 
-  const basePayload: CreateProductPayload = {
+  return {
     id_product_type: Number(formData.productType),
     id_unit: Number(formData.unit),
     name: formData.name.trim(),
@@ -16,32 +15,36 @@ export function mapProductFormToPayload(
     active: formData.active,
     ...(trimmedSku ? { barcode: trimmedSku } : {}),
     ...(trimmedDescription ? { description: trimmedDescription } : {}),
-    addToInventory: formData.addToInventory,
   };
+}
 
-  if (!formData.addToInventory) {
-    return basePayload;
-  }
+export function mapProductFormToInventoryEntry(
+  formData: ProductFormData,
+  productId: number,
+  idBranch?: number,
+): InventoryEntryData {
+  const purchaseCents = Math.round(Number(formData.purchaseCost || 0) * 100);
+  const saleCents = Math.round(Number(formData.salePrice || 0) * 100);
 
   return {
-    ...basePayload,
-    ...(idBranch ? { id_branch: idBranch } : {}),
+    productId,
+    ...(idBranch ? { branchId: idBranch } : {}),
     quantity: Number(formData.quantity),
-    min_stock: Number(formData.minStock),
-    purchaseCost: Number(formData.purchaseCost),
-    salePrice: trimmedSalePrice !== "" ? Number(trimmedSalePrice) : null,
-    location: formData.location.trim() || null,
+    minimum_stock: Number(formData.minStock || 0),
+    purchaseCost: purchaseCents,
+    salePrice: saleCents,
+    ubication: formData.location.trim() || null,
     supplierId:
       !formData.showNewSupplier && formData.selectedSupplier
         ? Number(formData.selectedSupplier.id)
         : null,
     newSupplier: formData.showNewSupplier
       ? {
-          ...formData.supplier,
           name: formData.supplier.name.trim(),
           phone: formData.supplier.phone.trim(),
           address: formData.supplier.address.trim(),
           email: formData.supplier.email.trim(),
+          active: formData.supplier.active ?? true,
         }
       : null,
   };
