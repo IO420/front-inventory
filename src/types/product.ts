@@ -128,6 +128,9 @@ export interface ProductDetailResponse {
   active: boolean;
   updated_at: string;
   quantity: number;
+  branch: {
+    branchName: string;
+  };
   product: {
     id_product: number;
     id_product_type: number;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { tableProduct } from "@/components/product/columns";
 import { Product } from "@/types/product";
@@ -28,6 +28,15 @@ export default function SearchProduct({
   useEffect(() => {
     setSearchTerm(searchQuery);
   }, [searchQuery]);
+
+  const formattedProducts = useMemo(
+    () =>
+      (initialProducts ?? []).map((item) => ({
+        ...item,
+        price: Number(item.price ?? 0) / 100,
+      })),
+    [initialProducts],
+  );
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -98,9 +107,9 @@ export default function SearchProduct({
       <section className={styles.containerTable}>
         <DataGrid
           columns={tableProduct(handleTransferClick)}
-          data={initialProducts ?? []}
+          data={formattedProducts}
           setActiveInput={() => {}}
-          idField="partida"
+          idField="id_inventory"
           fontSize="12px"
           pagination={true}
           rowsPerPage={15}

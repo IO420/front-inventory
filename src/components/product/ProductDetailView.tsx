@@ -11,20 +11,61 @@ import {
   updateInventoryBatchesAction,
   UpdateBatchPayload,
 } from "@/actions/inventory/updateInventoryBatches";
+import { updateProductDetailAction } from "@/actions/inventory/updateProductDetail";
+
+export interface ProductTypeOption {
+  id_product_type?: number;
+  name: string;
+}
 
 interface ProductDetailViewProps {
   detail: ProductDetailResponse;
   isModal: boolean;
+  availableProductTypes?: ProductTypeOption[];
 }
 
 export default function ProductDetailView({
   detail,
   isModal,
+  availableProductTypes = [],
 }: ProductDetailViewProps) {
   const router = useRouter();
   const { product, batches } = detail;
+
+  // Estados para edición de lotes
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
+
+  // Extraer tipos iniciales (soporta tanto arreglo productTypes como productType único)
+  const initialTypes = useMemo(() => {
+    const rawList = (product as any)?.productTypes as
+      | ProductTypeOption[]
+      | undefined;
+    if (Array.isArray(rawList) && rawList.length > 0) {
+      return rawList.map((t) => t.name);
+    }
+    if (product?.productType?.name) {
+      return [product.productType.name];
+    }
+    return [];
+  }, [product]);
+
+  const [isEditingProduct, setIsEditingProduct] = useState(false);
+  const [name, setName] = useState(product?.name || "");
+  const [salePrice, setSalePrice] = useState(
+    String(Number(detail?.sale_price ?? 0) / 100),
+  );
+  const [selectedTypes, setSelectedTypes] = useState<string[]>(initialTypes);
+  const [typeInput, setTypeInput] = useState("");
+  const [isSavingProduct, setIsSavingProduct] = useState(false);
+  const [productError, setProductError] = useState<string | null>(null);
+  const [productSuccess, setProductSuccess] = useState(false);
+
+  useEffect(() => {
+    setName(product?.name || "");
+    setSalePrice(String(Number(detail?.sale_price ?? 0) / 100));
+    setSelectedTypes(initialTypes);
+  }, [product?.name, detail?.sale_price, initialTypes]);
 
   const handleClose = () => {
     if (isModal) {
@@ -37,12 +78,117 @@ export default function ProductDetailView({
   useEffect(() => {
     if (!isModal) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") handleClose();
+      if (e.key === "Escape") {
+        if (isEditingProduct) {
+          setIsEditingProduct(false);
+        } else {
+          handleClose();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isModal]);
+  }, [isModal, isEditingProduct]);
 
+  // --- Manejadores para múltiples Product Types ---
+  const handleAddType = (rawValue: string) => {
+    const clean = rawValue.trim();
+    if (!clean) return;
+
+    const alreadyExists = selectedTypes.some(
+      (t) => t.toLowerCase() === clean.toLowerCase(),
+    );
+    if (!alreadyExists) {
+      setSelectedTypes((prev) => [...prev, clean]);
+    }
+    setTypeInput("");
+  };
+
+  const handleRemoveType = (typeToRemove: string) => {
+    setSelectedTypes((prev) => prev.filter((t) => t !== typeToRemove));
+  };
+
+  const handleCancelProductEdit = () => {
+    setName(product?.name || "");
+    setSalePrice(String(Number(detail?.sale_price ?? 0) / 100));
+    setSelectedTypes(initialTypes);
+    setTypeInput("");
+    setProductError(null);
+    setIsEditingProduct(false);
+  };
+
+  const handleSaveProductInfo = async () => {
+    setProductError(null);
+    setProductSuccess(false);
+
+    const trimmedName = name.trim();
+    const numericPrice = Number(salePrice);
+
+    if (!trimmedName) {
+      setProductError("El nombre del producto no puede estar vacío.");
+      return;
+    }
+
+    if (Number.isNaN(numericPrice) || numericPrice < 0) {
+      setProductError("Ingresa un precio de venta válido.");
+      return;
+    }
+
+    setIsSavingProduct(true);
+
+    try {
+      const finalTypes = [...selectedTypes];
+      const pendingType = typeInput.trim();
+      if (
+        pendingType &&
+        !finalTypes.some((t) => t.toLowerCase() === pendingType.toLowerCase())
+      ) {
+        finalTypes.push(pendingType);
+        setSelectedTypes(finalTypes);
+        setTypeInput("");
+      }
+
+      const productTypesPayload = finalTypes.map((typeName) => {
+        const match = availableProductTypes.find(
+          (opt) => opt.name.toLowerCase() === typeName.toLowerCase(),
+        );
+        return match?.id_product_type
+          ? { id_product_type: match.id_product_type, name: match.name }
+          : { name: typeName };
+      });
+
+      const result = await updateProductDetailAction({
+        id_product: detail.id_product,
+        id_inventory: detail.id_inventory,
+        name: trimmedName,
+        sale_price: Math.round(numericPrice * 100), // <-- Pesos a centavos
+        productTypes: productTypesPayload,
+      });
+
+      if (!result.success) {
+        if (result.status === 401) {
+          router.push("/login");
+          return;
+        }
+        setProductError(
+          Array.isArray(result.error)
+            ? result.error.join(", ")
+            : result.error || "No se pudo actualizar el producto.",
+        );
+        return;
+      }
+
+      setIsEditingProduct(false);
+      setProductSuccess(true);
+      router.refresh();
+    } catch {
+      setProductError("Ocurrió un error inesperado al guardar.");
+    } finally {
+      setIsSavingProduct(false);
+    }
+  };
+
+  // --- Lógica existente de lotes ---
   const batchRows: BatchTableRow[] = useMemo(
     () =>
       batches.map((batch) => ({
@@ -95,6 +241,13 @@ export default function ProductDetailView({
 
   const isLowStock = detail.quantity <= detail.minimum_stock;
 
+  // Sugerencias filtradas que aún no han sido seleccionadas
+  const filteredSuggestions = availableProductTypes.filter(
+    (opt) =>
+      !selectedTypes.some((s) => s.toLowerCase() === opt.name.toLowerCase()) &&
+      opt.name.toLowerCase().includes(typeInput.toLowerCase()),
+  );
+
   const cardContent = (
     <article className={styles.card} onClick={(e) => e.stopPropagation()}>
       <button
@@ -102,7 +255,7 @@ export default function ProductDetailView({
         className={styles.closeCardButton}
         onClick={handleClose}
       >
-        ✕ {isModal ? "Cerrar" : "Volver"}
+        ✕
       </button>
 
       <header className={styles.header}>
@@ -116,43 +269,237 @@ export default function ProductDetailView({
           />
         </div>
 
-        <div className={styles.headerInfo}>
-          <div className={styles.badgeRow}>
-            {product.brand && (
-              <span className={styles.brandBadge}>{product.brand}</span>
-            )}
-            {detail.sku && (
-              <span className={styles.skuText}>SKU: {detail.sku}</span>
-            )}
-            {product.barcode && (
-              <span className={styles.skuText}>• Cód: {product.barcode}</span>
+        <div className={styles.headerInfo} style={{ flex: 1 }}>
+          <div
+            className={styles.badgeRow}
+            style={{ justifyContent: "start", alignItems: "center" }}
+          >
+            <div className={styles.badgeRow}>
+              {product.brand && (
+                <span className={styles.brandBadge}>{product.brand}</span>
+              )}
+              {detail.sku && (
+                <span className={styles.skuText}>SKU: {detail.sku}</span>
+              )}
+              {product.barcode && (
+                <span className={styles.skuText}>• Cód: {product.barcode}</span>
+              )}
+            </div>
+
+            {!isEditingProduct ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setProductSuccess(false);
+                  setIsEditingProduct(true);
+                }}
+                style={{
+                  padding: "4px 10px",
+                  fontSize: "12px",
+                  borderRadius: "6px",
+                  border: "1px solid #cbd5e1",
+                  background: "#f8fafc",
+                  cursor: "pointer",
+                  fontWeight: 600,
+                  color: "#0f172a",
+                }}
+              >
+                Editar producto
+              </button>
+            ) : (
+              <div style={{ display: "flex", gap: "6px" }}>
+                <button
+                  type="button"
+                  onClick={handleCancelProductEdit}
+                  disabled={isSavingProduct}
+                  style={{
+                    padding: "4px 10px",
+                    fontSize: "12px",
+                    borderRadius: "6px",
+                    border: "1px solid #cbd5e1",
+                    background: "white",
+                    cursor: "pointer",
+                  }}
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSaveProductInfo}
+                  disabled={isSavingProduct}
+                  style={{
+                    padding: "4px 12px",
+                    fontSize: "12px",
+                    borderRadius: "6px",
+                    border: "none",
+                    background: "#2563eb",
+                    color: "white",
+                    cursor: "pointer",
+                    fontWeight: 600,
+                  }}
+                >
+                  {isSavingProduct ? "Guardando..." : "Guardar"}
+                </button>
+              </div>
             )}
           </div>
-          <h2>{product.name}</h2>
+
+          {/* Nombre del producto */}
+          {isEditingProduct ? (
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Nombre del producto"
+              style={{
+                width: "100%",
+                fontSize: "18px",
+                fontWeight: 700,
+                padding: "6px 10px",
+                marginTop: "6px",
+                borderRadius: "8px",
+                border: "1px solid #94a3b8",
+                color: "#0f172a",
+              }}
+            />
+          ) : (
+            <h2>{name}</h2>
+          )}
+
           {product.description && (
             <p className={styles.description}>{product.description}</p>
+          )}
+
+          {/* Múltiples Product Types */}
+          <div
+            className={styles.badgeRow}
+            style={{ marginTop: "8px", flexWrap: "wrap", gap: "6px" }}
+          >
+            {selectedTypes.map((typeName) => (
+              <span
+                key={typeName}
+                className={styles.brandBadge}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px",
+                }}
+              >
+                {typeName}
+                {isEditingProduct && (
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveType(typeName)}
+                    aria-label={`Quitar ${typeName}`}
+                    style={{
+                      background: "transparent",
+                      border: "none",
+                      color: "inherit",
+                      cursor: "pointer",
+                      fontWeight: 700,
+                      padding: 0,
+                      lineHeight: 1,
+                    }}
+                  >
+                    ×
+                  </button>
+                )}
+              </span>
+            ))}
+
+            {isEditingProduct && (
+              <div style={{ position: "relative", minWidth: "180px" }}>
+                <input
+                  type="text"
+                  value={typeInput}
+                  onChange={(e) => setTypeInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      handleAddType(typeInput);
+                    }
+                  }}
+                  placeholder="+ Agregar tipo (Enter)"
+                  list="product-type-options"
+                  style={{
+                    fontSize: "12px",
+                    padding: "4px 8px",
+                    borderRadius: "6px",
+                    border: "1px dashed #64748b",
+                    width: "100%",
+                  }}
+                />
+                {filteredSuggestions.length > 0 && (
+                  <datalist id="product-type-options">
+                    {filteredSuggestions.map((opt) => (
+                      <option key={opt.name} value={opt.name} />
+                    ))}
+                  </datalist>
+                )}
+              </div>
+            )}
+          </div>
+
+          {productError && (
+            <p style={{ color: "#b52e36", fontSize: "12px", marginTop: "6px" }}>
+              {productError}
+            </p>
+          )}
+          {productSuccess && (
+            <p style={{ color: "#15803d", fontSize: "12px", marginTop: "6px" }}>
+              Datos del producto actualizados.
+            </p>
           )}
         </div>
       </header>
 
       <div className={styles.body}>
         <div className={styles.metricsGrid}>
+          {/* Precio de venta editable */}
           <div className={`${styles.metricBox} ${styles.metricBoxHighlight}`}>
             <span>Precio de venta</span>
-            <strong>
-              $
-              {Number(detail.sale_price).toLocaleString("es-MX", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}
-            </strong>
+            {isEditingProduct ? (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "4px",
+                  margin: "4px 0",
+                }}
+              >
+                <strong>$</strong>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={salePrice}
+                  onChange={(e) => setSalePrice(e.target.value)}
+                  style={{
+                    width: "100%",
+                    fontSize: "18px",
+                    fontWeight: 700,
+                    padding: "4px 8px",
+                    borderRadius: "6px",
+                    border: "1px solid #94a3b8",
+                  }}
+                />
+              </div>
+            ) : (
+              <strong>
+                $
+                {Number(salePrice).toLocaleString("es-MX", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}
+              </strong>
+            )}
             <small>MXN por unidad</small>
           </div>
 
           <div className={styles.metricBox}>
             <span>Stock disponible</span>
             <strong className={isLowStock ? styles.lowStock : undefined}>
-              {detail.quantity}
+              {detail.quantity} {product.unit?.name}
             </strong>
             <small>Mínimo requerido: {detail.minimum_stock}</small>
           </div>
@@ -160,13 +507,7 @@ export default function ProductDetailView({
           <div className={styles.metricBox}>
             <span>Ubicación general</span>
             <strong>{detail.ubication || "N/A"}</strong>
-            <small>En almacén</small>
-          </div>
-
-          <div className={styles.metricBox}>
-            <span>Categoría / Unidad</span>
-            <strong>{product.unit?.name || "Pieza"}</strong>
-            <small>{product.productType?.name || "General"}</small>
+            <small>En {detail.branch.branchName}</small>
           </div>
         </div>
 
@@ -175,10 +516,6 @@ export default function ProductDetailView({
             <span className={styles.sectionBadge}>{batches.length}</span>
             <div>
               <h3>Lotes registrados en sucursal</h3>
-              <p>
-                Haz clic en el costo unitario o ubicación de un lote para
-                editarlo
-              </p>
             </div>
           </div>
 

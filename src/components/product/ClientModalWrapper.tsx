@@ -55,3 +55,4 @@ export default function ClientModalWrapper() {
 
   return <ProductDetailView detail={detail} isModal={true} />;
 }
+//IO

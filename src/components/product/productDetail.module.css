@@ -6,14 +6,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
   background: rgb(15 23 42 / 48%);
   backdrop-filter: blur(3px);
   overflow-y: auto;
   animation: fadeIn 160ms ease;
 }
 
-/* Contenedor cuando se entra directo por URL (/inventory/314) */
 .pageContainer {
   display: flex;
   justify-content: center;
@@ -195,7 +193,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 28px;
 }
 
 .sectionBadge {
@@ -276,7 +274,7 @@
   }
 
   .header {
-    padding: 18px 90px 18px 18px;
+    padding: 18px 18px 18px 18px;
   }
 
   .body {
