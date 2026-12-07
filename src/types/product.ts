@@ -1,4 +1,4 @@
-import type { SearchOption } from "@/components/searchSelect/searchSelect";
+import type { SearchOption } from "@/components/inputs/searchSelect/searchSelect";
 import { createInitialSupplier, NewSupplier } from "./supplier";
 
 export interface Product {

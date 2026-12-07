@@ -5,7 +5,7 @@ import { apiServerRequest } from "@/actions/apiConfig/config";
 import { envConfig } from "@/actions/config";
 import SearchSelect, {
   SearchOption,
-} from "@/components/searchSelect/searchSelect";
+} from "@/components/inputs/searchSelect/searchSelect";
 import { extractRows } from "@/utils/utils";
 import { INITIAL_SUPPLIER, NewSupplier } from "@/types/supplier";
 

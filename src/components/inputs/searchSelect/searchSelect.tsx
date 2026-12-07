@@ -1,17 +1,14 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import styles from "./searchSelect.module.css";
+import SmoothImage from "@/components/Table/Grid/TableBody/Cell/SmoothImage";
 
 export interface SearchOption {
   id: string;
   label: string;
   description?: string;
+  image?: string | null;
 }
 
 interface SearchSelectProps {
@@ -22,6 +19,37 @@ interface SearchSelectProps {
   onSearch: (query: string) => Promise<SearchOption[]>;
   minChars?: number;
   disabled?: boolean;
+}
+
+function OptionAvatar({
+  image,
+  label,
+  className,
+}: {
+  image?: string | null;
+  label: string;
+  className: string;
+}) {
+  const imageSrc = image ? image.trim() : "";
+
+  return (
+    <span
+      className={className}
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        flexShrink: 0,
+        width: "36px",
+        height: "36px",
+      }}
+    >
+      {imageSrc ? (
+        <SmoothImage src={imageSrc} alt={label} />
+      ) : (
+        label.charAt(0).toUpperCase()
+      )}
+    </span>
+  );
 }
 
 export default function SearchSelect({
@@ -82,29 +110,20 @@ export default function SearchSelect({
       try {
         const options = await onSearch(searchTerm);
 
-        if (
-          cancelled ||
-          currentRequestId !== requestIdRef.current
-        ) {
+        if (cancelled || currentRequestId !== requestIdRef.current) {
           return;
         }
 
         setResults(options);
       } catch {
-        if (
-          cancelled ||
-          currentRequestId !== requestIdRef.current
-        ) {
+        if (cancelled || currentRequestId !== requestIdRef.current) {
           return;
         }
 
         setResults([]);
         setError("No se pudo realizar la búsqueda. Intenta nuevamente.");
       } finally {
-        if (
-          !cancelled &&
-          currentRequestId === requestIdRef.current
-        ) {
+        if (!cancelled && currentRequestId === requestIdRef.current) {
           setLoading(false);
         }
       }
@@ -148,7 +167,7 @@ export default function SearchSelect({
 
       if (results.length > 0) {
         setActiveIndex((current) =>
-          current < results.length - 1 ? current + 1 : 0
+          current < results.length - 1 ? current + 1 : 0,
         );
       }
 
@@ -160,7 +179,7 @@ export default function SearchSelect({
 
       if (results.length > 0) {
         setActiveIndex((current) =>
-          current > 0 ? current - 1 : results.length - 1
+          current > 0 ? current - 1 : results.length - 1,
         );
       }
 
@@ -184,12 +203,16 @@ export default function SearchSelect({
 
       {value ? (
         <div className={styles.selected}>
+          <OptionAvatar
+            image={value.image}
+            label={value.label}
+            className={styles.optionMark}
+          />
+
           <div className={styles.selectedContent}>
             <strong>{value.label}</strong>
 
-            {value.description && (
-              <span>{value.description}</span>
-            )}
+            {value.description && <span>{value.description}</span>}
           </div>
 
           <button
@@ -241,9 +264,7 @@ export default function SearchSelect({
               aria-expanded={open}
               aria-autocomplete="list"
               onFocus={() => setOpen(true)}
-              onChange={(event) =>
-                handleQueryChange(event.target.value)
-              }
+              onChange={(event) => handleQueryChange(event.target.value)}
               onKeyDown={handleKeyDown}
             />
 
@@ -263,9 +284,7 @@ export default function SearchSelect({
               ) : error ? (
                 <p className={styles.error}>{error}</p>
               ) : results.length === 0 ? (
-                <p className={styles.message}>
-                  No se encontraron resultados.
-                </p>
+                <p className={styles.message}>No se encontraron resultados.</p>
               ) : (
                 <ul className={styles.results} role="listbox">
                   {results.map((option, index) => (
@@ -280,9 +299,11 @@ export default function SearchSelect({
                         onMouseEnter={() => setActiveIndex(index)}
                         onClick={() => handleSelect(option)}
                       >
-                        <span className={styles.optionMark}>
-                          {option.label.charAt(0).toUpperCase()}
-                        </span>
+                        <OptionAvatar
+                          image={option.image}
+                          label={option.label}
+                          className={styles.optionMark}
+                        />
 
                         <span className={styles.optionContent}>
                           <strong>{option.label}</strong>

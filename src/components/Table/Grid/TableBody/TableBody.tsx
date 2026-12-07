@@ -87,12 +87,24 @@ export default function TableBody<T extends EditableRow>({
                 }
 
                 if (col.image) {
+                  const imageSrc = row[col.key]
+                    ? String(row[col.key]).trim()
+                    : "";
+                  const fallbackText = String(row.name ?? "").trim();
+                  const initial = fallbackText
+                    ? fallbackText.charAt(0).toUpperCase()
+                    : "?";
+
                   return (
                     <div key={colIndex} className={styles.img}>
-                      <SmoothImage
-                        src={`${row[col.key] || "/book.png"}`}
-                        alt="image"
-                      />
+                      {imageSrc ? (
+                        <SmoothImage
+                          src={imageSrc}
+                          alt={fallbackText || "Producto"}
+                        />
+                      ) : (
+                        <span className={styles.imgFallback}>{initial}</span>
+                      )}
                     </div>
                   );
                 }

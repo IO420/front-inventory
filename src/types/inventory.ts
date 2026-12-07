@@ -1,4 +1,4 @@
-import { SearchOption } from "@/components/searchSelect/searchSelect";
+import { SearchOption } from "@/components/inputs/searchSelect/searchSelect";
 import { createInitialSupplier, NewSupplier } from "./supplier";
 
 export interface InventoryFormState {

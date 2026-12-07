@@ -5,8 +5,11 @@ import { apiServerRequest } from "@/actions/apiConfig/config";
 import { envConfig } from "@/actions/config";
 import { extractRows } from "@/utils/utils";
 import { InventoryFormState } from "@/types/inventory";
-import SearchSelect, { SearchOption } from "../../searchSelect/searchSelect";
+import SearchSelect, {
+  SearchOption,
+} from "../../inputs/searchSelect/searchSelect";
 import styles from "../InventoryEntryCard.module.css";
+import SmoothImage from "@/components/Table/Grid/TableBody/Cell/SmoothImage";
 
 interface ProductQuantityStepProps {
   data: InventoryFormState;
@@ -30,7 +33,7 @@ export default function ProductQuantityStep({
       return rows.map((product) => {
         const id = product.id_product ?? product.id;
         const name = String(product.name ?? "");
-        const sku = String(product.sku ?? "");
+        const sku = String(product.barcode ?? product.sku ?? "");
         const brand = String(product.brand ?? "");
 
         return {
@@ -39,6 +42,7 @@ export default function ProductQuantityStep({
           description: [sku ? `SKU: ${sku}` : "", brand]
             .filter(Boolean)
             .join(" · "),
+          image: product.image ? String(product.image) : null,
         };
       });
     },
@@ -61,8 +65,18 @@ export default function ProductQuantityStep({
 
       {data.selectedProduct && (
         <div className={`${styles.productSummary} ${styles.fullWidth}`}>
-          <div className={styles.productMark}>
-            {data.selectedProduct.label.charAt(0).toUpperCase()}
+          <div
+            className={styles.productMark}
+            style={{ position: "relative", overflow: "hidden", flexShrink: 0 }}
+          >
+            {data.selectedProduct.image ? (
+              <SmoothImage
+                src={data.selectedProduct.image}
+                alt={data.selectedProduct.label}
+              />
+            ) : (
+              data.selectedProduct.label.charAt(0).toUpperCase()
+            )}
           </div>
           <div>
             <strong>{data.selectedProduct.label}</strong>
