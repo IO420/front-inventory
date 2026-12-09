@@ -21,7 +21,6 @@ async function LowStockContent() {
 
 export default function LowStockPage() {
   return (
-    <main style={{ padding: "20px", width: "100%" }}>
       <Suspense
         fallback={
           <div style={{ padding: "24px", textAlign: "center", color: "#78869a" }}>
@@ -31,6 +30,5 @@ export default function LowStockPage() {
       >
         <LowStockContent />
       </Suspense>
-    </main>
   );
 }

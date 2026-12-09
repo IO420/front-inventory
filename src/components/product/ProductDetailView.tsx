@@ -31,6 +31,8 @@ export default function ProductDetailView({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
+  const [imgError, setImgError] = useState(false);
+
   // Extraer tipos iniciales (soporta tanto arreglo productTypes como productType único)
   const initialTypes = useMemo(() => {
     const rawList = (product as any)?.productTypes as ProductType[] | undefined;
@@ -63,7 +65,14 @@ export default function ProductDetailView({
     setSalePrice(String(Number(detail?.sale_price ?? 0) / 100));
     setMinimumStock(String(detail?.minimum_stock ?? 0));
     setSelectedTypes(initialTypes);
-  }, [product?.name, detail?.sale_price, detail?.minimum_stock, initialTypes]);
+    setImgError(false);
+  }, [
+    product?.name,
+    product?.image,
+    detail?.sale_price,
+    detail?.minimum_stock,
+    initialTypes,
+  ]);
 
   const handleClose = () => {
     if (isModal) {
@@ -253,6 +262,10 @@ export default function ProductDetailView({
 
   const isLowStock = detail.quantity <= Number(minimumStock);
 
+  const imageSrc = product.image ? String(product.image).trim() : "";
+  const fallbackText = String(name || product.name || "").trim();
+  const initial = fallbackText ? fallbackText.charAt(0).toUpperCase() : "?";
+
   // Sugerencias filtradas que aún no han sido seleccionadas
   const filteredSuggestions = availableProductTypes.filter(
     (opt) =>
@@ -271,14 +284,40 @@ export default function ProductDetailView({
       </button>
 
       <header className={styles.header}>
-        <div className={styles.productImageWrapper}>
-          <Image
-            src={product.image || "/book.png"}
-            alt={product.name}
-            fill
-            sizes="68px"
-            className={styles.productImage}
-          />
+        <div
+          className={styles.productImageWrapper}
+          style={
+            !imageSrc || imgError
+              ? {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }
+              : undefined
+          }
+        >
+          {imageSrc && !imgError ? (
+            <Image
+              src={imageSrc}
+              alt={fallbackText || "Producto"}
+              fill
+              sizes="68px"
+              className={styles.productImage}
+              onError={() => setImgError(true)}
+            />
+          ) : (
+            <span
+              className={styles.imgFallback}
+              style={{
+                fontSize: "24px",
+                fontWeight: 700,
+                lineHeight: 1,
+                userSelect: "none",
+              }}
+            >
+              {initial}
+            </span>
+          )}
         </div>
 
         <div className={styles.headerInfo} style={{ flex: 1 }}>

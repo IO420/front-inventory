@@ -55,5 +55,13 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/create/products", "/create/productType", "/inventory"],
+  matcher: [
+    "/",
+    "/create/products",
+    "/create/productType",
+    "/create/units",
+    "/inventory",
+    "/inventory/stock",
+    "/sell",
+  ],
 };
