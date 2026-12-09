@@ -72,6 +72,16 @@
   animation: loading 1.5s infinite;
 }
 
+.clickableCard {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.clickableCard:hover .arrowIcon {
+  transform: translateX(3px);
+}
+
 @keyframes loading {
   0% {
     background-position: 200% 0;

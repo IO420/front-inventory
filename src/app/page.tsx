@@ -51,6 +51,7 @@ export default async function Home(props: {
             </svg>
           }
           actionLabel="Ver más detalles"
+          actionHref="/inventory/stock"
         />
       </div>
 

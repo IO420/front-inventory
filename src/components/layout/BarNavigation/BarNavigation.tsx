@@ -45,7 +45,7 @@ export default function BarNavigation({
           </li>
 
           <li
-            className={`subMenu ${openSubMenu === 1 ? "open" : ""} ${isActive(["/inventory", "/create"]) ? "active" : ""}`}
+            className={`subMenu ${openSubMenu === 1 ? "open" : ""} ${isActive(["/inventory", "/create", "/stock"]) ? "active" : ""}`}
           >
             <span onClick={() => toggleSubMenu(1)}>Inventario</span>
             <ul>
@@ -55,6 +55,10 @@ export default function BarNavigation({
                 onClick={handleLinkClick}
               >
                 <li>Gestionar Inventario</li>
+              </Link>
+
+              <Link href="/inventory/stock" className="links" onClick={handleLinkClick}>
+                <li>Visualizar stock bajo</li>
               </Link>
 
               <Link
@@ -74,13 +78,21 @@ export default function BarNavigation({
               </Link>
 
               <Link
-                href="/create/unit"
+                href="/create/units"
                 className="links"
                 onClick={handleLinkClick}
               >
                 <li>Crear Unidad de medida</li>
               </Link>
             </ul>
+          </li>
+
+          <li
+            className={`subMenu ${isActive(["/sells"]) ? "active" : ""}`}
+          >
+            <Link href="/sells" className="links" onClick={handleLinkClick}>
+              <span>Grafica de ventas</span>
+            </Link>
           </li>
         </ul>
       </nav>

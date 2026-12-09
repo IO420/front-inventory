@@ -10,18 +10,18 @@ export interface DashboardCardProps {
   apiEndpoint?: string;
   fallbackValue?: number | string;
 
-  /** Prop to stract te value of JSON opcional*/
+  /** Prop to extract the value of JSON optional */
   valueKey?: string;
   icon: React.ReactNode;
 
-  /** text button*/
+  /** text button */
   actionLabel?: string;
 
-  /** href to redirect*/
+  /** href to redirect */
   actionHref?: string;
   onActionClick?: () => void;
 
-  /** Color variant*/
+  /** Color variant */
   variant?: "default" | "warning" | "danger" | "success";
 }
 
@@ -77,8 +77,8 @@ export const DashboardCard: React.FC<DashboardCardProps> = ({
     };
   }, [apiEndpoint, valueKey]);
 
-  return (
-    <div className={`${styles.card} ${styles[variant]}`}>
+  const cardContent = (
+    <>
       <div className={styles.header}>
         <span className={styles.title}>{title}</span>
         <div className={styles.iconWrapper}>{icon}</div>
@@ -97,7 +97,7 @@ export const DashboardCard: React.FC<DashboardCardProps> = ({
       {actionLabel && (actionHref || onActionClick) && (
         <div className={styles.footer}>
           {actionHref ? (
-            <Link href={actionHref} className={styles.actionLink}>
+            <span className={styles.actionLink}>
               <span>{actionLabel}</span>
               <svg
                 className={styles.arrowIcon}
@@ -110,7 +110,7 @@ export const DashboardCard: React.FC<DashboardCardProps> = ({
                   clipRule="evenodd"
                 />
               </svg>
-            </Link>
+            </span>
           ) : (
             <button
               type="button"
@@ -133,7 +133,22 @@ export const DashboardCard: React.FC<DashboardCardProps> = ({
           )}
         </div>
       )}
-    </div>
+    </>
+  );
+
+  if (actionHref) {
+    return (
+      <Link
+        href={actionHref}
+        className={`${styles.card} ${styles[variant]} ${styles.clickableCard}`}
+      >
+        {cardContent}
+      </Link>
+    );
+  }
+
+  return (
+    <div className={`${styles.card} ${styles[variant]}`}>{cardContent}</div>
   );
 };
 

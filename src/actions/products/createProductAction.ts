@@ -15,7 +15,6 @@ export async function createProductAction(
   });
 
   if (response.success) {
-    revalidatePath("/products");
     revalidatePath("/create/products");
   }
 

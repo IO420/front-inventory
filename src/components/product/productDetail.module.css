@@ -1,4 +1,3 @@
-/* Overlay fijo sobre toda la pantalla cuando está en modo Modal */
 .modalOverlay {
   position: fixed;
   inset: 0;

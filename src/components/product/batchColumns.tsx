@@ -18,14 +18,14 @@ export const batchColumns: Column<BatchTableRow>[] = [
     label: "Disp. / Inicial",
     align: "center",
     editable: false,
-    width: "120px",
+    width: "110px",
   },
   {
     key: "unit_cost",
     label: "Costo Unit.",
     align: "end",
     editable: true,
-    width: "110px",
+    width: "90px",
     type: "money",
   },
   {
@@ -33,14 +33,14 @@ export const batchColumns: Column<BatchTableRow>[] = [
     label: "Locacion",
     align: "center",
     editable: true,
-    width: "120px",
+    width: "140px",
   },
   {
     key: "received_at",
     label: "Fecha ingreso",
     align: "center",
     editable: false,
-    width: "170px",
+    width: "180px",
     type: "date",
   },
 ];

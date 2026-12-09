@@ -51,15 +51,10 @@ export default function CreateProduct({
     try {
       setLoading(true);
 
-      // 1. Crear el producto en el catálogo
       const payload = mapProductFormToPayload(formData);
       const result = await createProductAction(payload);
 
       if (!result.success) {
-        if (result.status === 401) {
-          router.push("/login");
-          return;
-        }
         const errorMsg = Array.isArray(result.error)
           ? result.error.join(", ")
           : result.error || "No se pudo registrar el producto.";
@@ -96,7 +91,7 @@ export default function CreateProduct({
 
       if (onSuccess) onSuccess();
       else if (onClose) onClose();
-      else router.push("/products");
+      else router.push(`/`);
     } finally {
       setLoading(false);
     }

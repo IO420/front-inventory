@@ -1,0 +1,159 @@
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgb(15 35 65 / 5%);
+}
+
+.headerInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.alertBadge {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #d94242;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.titleGroup h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  color: #17243b;
+}
+
+.titleGroup p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #78869a;
+}
+
+.summaryBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.filterWrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.searchBarWrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 650px;
+  gap: 10px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 6px 14px;
+}
+
+.searchBarWrapper:focus-within {
+  border-color: #1b4d6e;
+  box-shadow: 0 0 0 3px rgba(27, 77, 110, 0.15);
+}
+
+.searchIcon {
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: #1e293b;
+  padding: 4px 0;
+}
+
+.input::placeholder {
+  color: #94a3b8;
+}
+
+.clearButton {
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.clearButton:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.containerTable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  color: #536176;
+}
+
+.emptyState h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #17243b;
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: 13px;
+  color: #78869a;
+}

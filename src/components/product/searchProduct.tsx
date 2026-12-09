@@ -54,10 +54,6 @@ export default function SearchProduct({
     const result = await registerInventoryEntryAction(data);
 
     if (!result.success) {
-      if (result.status === 401) {
-        router.push("/login");
-        return;
-      }
       const message = Array.isArray(result.error)
         ? result.error.join(", ")
         : result.error;
