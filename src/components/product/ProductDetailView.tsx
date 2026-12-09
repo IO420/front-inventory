@@ -47,6 +47,7 @@ export default function ProductDetailView({
 
   const [isEditingProduct, setIsEditingProduct] = useState(false);
   const [name, setName] = useState(product?.name || "");
+  const [brand, setBrand] = useState(product?.brand || "");
   const [salePrice, setSalePrice] = useState(
     String(Number(detail?.sale_price ?? 0) / 100),
   );
@@ -62,12 +63,14 @@ export default function ProductDetailView({
 
   useEffect(() => {
     setName(product?.name || "");
+    setBrand(product?.brand || "");
     setSalePrice(String(Number(detail?.sale_price ?? 0) / 100));
     setMinimumStock(String(detail?.minimum_stock ?? 0));
     setSelectedTypes(initialTypes);
     setImgError(false);
   }, [
     product?.name,
+    product?.brand,
     product?.image,
     detail?.sale_price,
     detail?.minimum_stock,
@@ -116,6 +119,7 @@ export default function ProductDetailView({
 
   const handleCancelProductEdit = () => {
     setName(product?.name || "");
+    setBrand(product?.brand || "");
     setSalePrice(String(Number(detail?.sale_price ?? 0) / 100));
     setMinimumStock(String(detail?.minimum_stock ?? 0));
     setSelectedTypes(initialTypes);
@@ -129,6 +133,7 @@ export default function ProductDetailView({
     setProductSuccess(false);
 
     const trimmedName = name.trim();
+    const trimmedBrand = brand.trim();
     const numericPrice = Number(salePrice);
     const numericMinStock = Number(minimumStock);
 
@@ -181,6 +186,7 @@ export default function ProductDetailView({
         id_product: detail.id_product,
         id_inventory: detail.id_inventory,
         name: trimmedName,
+        brand: trimmedBrand || null,
         sale_price: Math.round(numericPrice * 100),
         minimum_stock: numericMinStock,
         productTypes: productTypesPayload,
@@ -266,7 +272,6 @@ export default function ProductDetailView({
   const fallbackText = String(name || product.name || "").trim();
   const initial = fallbackText ? fallbackText.charAt(0).toUpperCase() : "?";
 
-  // Sugerencias filtradas que aún no han sido seleccionadas
   const filteredSuggestions = availableProductTypes.filter(
     (opt) =>
       !selectedTypes.some((s) => s.toLowerCase() === opt.name.toLowerCase()) &&
@@ -275,13 +280,70 @@ export default function ProductDetailView({
 
   const cardContent = (
     <article className={styles.card} onClick={(e) => e.stopPropagation()}>
-      <button
-        type="button"
-        className={styles.closeCardButton}
-        onClick={handleClose}
-      >
-        ✕
-      </button>
+      <div className={styles.topActions}>
+        {!isEditingProduct ? (
+          <button
+            type="button"
+            className={styles.iconActionButton}
+            onClick={() => {
+              setProductSuccess(false);
+              setIsEditingProduct(true);
+            }}
+            aria-label="Editar producto"
+            title="Editar producto"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+              <path d="m15 5 4 4" />
+            </svg>
+          </button>
+        ) : (
+          <>
+            <button
+              type="button"
+              className={styles.iconActionButton}
+              onClick={handleCancelProductEdit}
+              disabled={isSavingProduct}
+              aria-label="Cancelar edición"
+              title="Cancelar"
+            >
+              ✕
+            </button>
+            <button
+              type="button"
+              className={`${styles.iconActionButton} ${styles.iconActionPrimary}`}
+              onClick={handleSaveProductInfo}
+              disabled={isSavingProduct}
+              aria-label="Guardar cambios"
+              title="Guardar"
+            >
+              {isSavingProduct ? "…" : "✓"}
+            </button>
+          </>
+        )}
+
+        {!isEditingProduct && (
+          <button
+            type="button"
+            className={styles.iconActionButton}
+            onClick={handleClose}
+            aria-label="Cerrar"
+            title="Cerrar"
+          >
+            ✕
+          </button>
+        )}
+      </div>
 
       <header className={styles.header}>
         <div
@@ -301,7 +363,7 @@ export default function ProductDetailView({
               src={imageSrc}
               alt={fallbackText || "Producto"}
               fill
-              sizes="68px"
+              sizes="88px"
               className={styles.productImage}
               onError={() => setImgError(true)}
             />
@@ -321,81 +383,36 @@ export default function ProductDetailView({
         </div>
 
         <div className={styles.headerInfo} style={{ flex: 1 }}>
-          <div
-            className={styles.badgeRow}
-            style={{ justifyContent: "start", alignItems: "center" }}
-          >
-            <div className={styles.badgeRow}>
-              {product.brand && (
-                <span className={styles.brandBadge}>{product.brand}</span>
-              )}
-              {detail.sku && (
-                <span className={styles.skuText}>SKU: {detail.sku}</span>
-              )}
-              {product.barcode && (
-                <span className={styles.skuText}>• Cód: {product.barcode}</span>
-              )}
-            </div>
-
-            {!isEditingProduct ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setProductSuccess(false);
-                  setIsEditingProduct(true);
-                }}
+          <div className={styles.badgeRow}>
+            {isEditingProduct ? (
+              <input
+                type="text"
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}
+                placeholder="Marca"
                 style={{
-                  padding: "4px 10px",
                   fontSize: "12px",
-                  borderRadius: "6px",
-                  border: "1px solid #cbd5e1",
-                  background: "#f8fafc",
-                  cursor: "pointer",
                   fontWeight: 600,
+                  padding: "4px 8px",
+                  borderRadius: "6px",
+                  border: "1px solid #94a3b8",
                   color: "#0f172a",
+                  width: "130px",
+                  maxWidth: "100%",
                 }}
-              >
-                Editar producto
-              </button>
+              />
             ) : (
-              <div style={{ display: "flex", gap: "6px" }}>
-                <button
-                  type="button"
-                  onClick={handleCancelProductEdit}
-                  disabled={isSavingProduct}
-                  style={{
-                    padding: "4px 10px",
-                    fontSize: "12px",
-                    borderRadius: "6px",
-                    border: "1px solid #cbd5e1",
-                    background: "white",
-                    cursor: "pointer",
-                  }}
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSaveProductInfo}
-                  disabled={isSavingProduct}
-                  style={{
-                    padding: "4px 12px",
-                    fontSize: "12px",
-                    borderRadius: "6px",
-                    border: "none",
-                    background: "#2563eb",
-                    color: "white",
-                    cursor: "pointer",
-                    fontWeight: 600,
-                  }}
-                >
-                  {isSavingProduct ? "Guardando..." : "Guardar"}
-                </button>
-              </div>
+              brand && <span className={styles.brandBadge}>{brand}</span>
+            )}
+
+            {detail.sku && (
+              <span className={styles.skuText}>SKU: {detail.sku}</span>
+            )}
+            {product.barcode && (
+              <span className={styles.skuText}>• Cód: {product.barcode}</span>
             )}
           </div>
 
-          {/* Nombre del producto */}
           {isEditingProduct ? (
             <input
               type="text"
@@ -459,7 +476,13 @@ export default function ProductDetailView({
             ))}
 
             {isEditingProduct && (
-              <div style={{ position: "relative", minWidth: "180px" }}>
+              <div
+                style={{
+                  position: "relative",
+                  minWidth: "160px",
+                  flex: "1 1 160px",
+                }}
+              >
                 <input
                   type="text"
                   value={typeInput}
@@ -665,4 +688,3 @@ export default function ProductDetailView({
 
   return <section className={styles.pageContainer}>{cardContent}</section>;
 }
-//IO
