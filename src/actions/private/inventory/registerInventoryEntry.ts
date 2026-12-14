@@ -1,7 +1,7 @@
 "use server";
 
-import { apiServerRequest } from "@/actions/apiConfig/config";
-import { envConfig } from "@/actions/config";
+import { apiServerRequest } from "@/actions/private/apiConfig/config";
+import { envConfig } from "@/actions/envConfig";
 import { InventoryEntryData } from "@/types/inventory";
 
 export async function registerInventoryEntryAction(data: InventoryEntryData) {

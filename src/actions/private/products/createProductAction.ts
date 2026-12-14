@@ -1,7 +1,7 @@
 "use server";
 
-import { ApiResponse, apiServerRequest } from "@/actions/apiConfig/config";
-import { envConfig } from "@/actions/config";
+import { ApiResponse, apiServerRequest } from "@/actions/private/apiConfig/config";
+import { envConfig } from "@/actions/envConfig";
 import { CreateProductPayload } from "@/types/product";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";

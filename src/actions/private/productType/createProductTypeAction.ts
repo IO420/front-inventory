@@ -1,6 +1,6 @@
 'use server';
 
-import { ApiResponse, apiServerRequest } from '@/actions/apiConfig/config';
+import { ApiResponse, apiServerRequest } from '@/actions/private/apiConfig/config';
 import { ProductType } from '@/types/product';
 import { revalidatePath } from 'next/cache';
 

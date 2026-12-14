@@ -2,7 +2,7 @@
 
 import axios, { AxiosRequestConfig } from "axios";
 import { cookies } from "next/headers";
-import { envConfig } from "../config";
+import { envConfig } from "../../envConfig";
 
 const apiClient = axios.create({
   baseURL: envConfig.apiUrl,
