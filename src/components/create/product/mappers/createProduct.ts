@@ -4,7 +4,6 @@ import type { InventoryEntryData } from "@/types/inventory";
 export function mapProductFormToPayload(
   formData: ProductFormData,
 ): CreateProductPayload {
-  const trimmedSku = formData.sku.trim();
   const trimmedDescription = formData.description.trim();
 
   return {
@@ -13,7 +12,7 @@ export function mapProductFormToPayload(
     name: formData.name.trim(),
     brand: formData.brand.trim(),
     active: formData.active,
-    ...(trimmedSku ? { barcode: trimmedSku } : {}),
+    barcode: formData.barcode.trim(),
     ...(trimmedDescription ? { description: trimmedDescription } : {}),
   };
 }

@@ -62,11 +62,11 @@ export default function FirstStep({
       />
 
       <div className={styles.field}>
-        <label htmlFor="sku">SKU</label>
+        <label htmlFor="sku">Codigo de Barras</label>
         <input
           id="sku"
-          value={data.sku}
-          onChange={(e) => onChange({ sku: e.target.value })}
+          value={data.barcode}
+          onChange={(e) => onChange({ barcode: e.target.value })}
           placeholder="Ej. MON-0001"
           maxLength={100}
           disabled={disabled}

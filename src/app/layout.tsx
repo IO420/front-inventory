@@ -25,8 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable}`}>
       <body>
-        <Header />
-        <main>{children}</main>
+        <>{children}</>
       </body>
     </html>
   );

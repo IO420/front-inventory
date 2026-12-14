@@ -52,7 +52,7 @@
 .headerInfo {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -312,7 +312,7 @@
 
   .topActions {
     top: 14px;
-    right: 14px;
+    right: 18px;
     gap: 6px;
   }
 

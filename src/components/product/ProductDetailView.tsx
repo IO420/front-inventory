@@ -424,7 +424,6 @@ export default function ProductDetailView({
                 fontSize: "18px",
                 fontWeight: 700,
                 padding: "6px 10px",
-                marginTop: "6px",
                 borderRadius: "8px",
                 border: "1px solid #94a3b8",
                 color: "#0f172a",
@@ -438,10 +437,9 @@ export default function ProductDetailView({
             <p className={styles.description}>{product.description}</p>
           )}
 
-          {/* Múltiples Product Types */}
           <div
             className={styles.badgeRow}
-            style={{ marginTop: "8px", flexWrap: "wrap", gap: "6px" }}
+            style={{ flexWrap: "wrap", gap: "6px" }}
           >
             {selectedTypes.map((typeName) => (
               <span
@@ -515,12 +513,12 @@ export default function ProductDetailView({
           </div>
 
           {productError && (
-            <p style={{ color: "#b52e36", fontSize: "12px", marginTop: "6px" }}>
+            <p style={{ color: "#b52e36", fontSize: "12px" }}>
               {productError}
             </p>
           )}
           {productSuccess && (
-            <p style={{ color: "#15803d", fontSize: "12px", marginTop: "6px" }}>
+            <p style={{ color: "#15803d", fontSize: "12px" }}>
               Datos del producto actualizados.
             </p>
           )}

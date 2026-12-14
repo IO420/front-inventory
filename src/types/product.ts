@@ -30,7 +30,7 @@ export interface ProductType {
 
 export interface ProductFormData {
   // step 1
-  sku: string;
+  barcode:string;
   name: string;
   productType: number | "";
   unit: number | "";
@@ -55,7 +55,7 @@ export interface ProductFormData {
 }
 
 export const INITIAL_PRODUCT_FORM: ProductFormData = {
-  sku: "",
+  barcode: "",
   name: "",
   productType: "",
   unit: "",
