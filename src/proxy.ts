@@ -1,67 +1,85 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
-import { envConfig } from "./actions/config";
+import { envConfig } from "./actions/envConfig";
 
 const secretKey = process.env.JWT_SECRET;
 const encodedKey = new TextEncoder().encode(secretKey);
 
-async function isValidToken(token: string): Promise<boolean> {
+interface TokenPayload {
+  role?: string;
+  [key: string]: unknown;
+}
+
+async function verifySession(token: string): Promise<TokenPayload | null> {
   if (!secretKey) {
     console.error("JWT_SECRET is not defined");
-    return false;
+    return null;
   }
 
   try {
-    await jwtVerify(token, encodedKey, {
+    const { payload } = await jwtVerify(token, encodedKey, {
       algorithms: ["HS256"],
     });
-    return true;
+    return payload as TokenPayload;
   } catch {
-    return false;
+    return null;
   }
 }
 
-export async function proxy(request: NextRequest) {
-  const token = request.cookies.get("authToken")?.value;
+function clearAuthCookies(response: NextResponse, request: NextRequest) {
+  const host = request.headers.get("host") || request.nextUrl.hostname;
+  const isLocalhost =
+    host.includes("localhost") || host.startsWith("127.0.0.1");
+  const cookieDomain = isLocalhost ? undefined : envConfig.domain;
 
-  if (!token || !(await isValidToken(token))) {
-    const response = NextResponse.redirect(
-      new URL(envConfig.login, request.url),
+  const clearOptions = {
+    path: "/",
+    ...(cookieDomain ? { domain: cookieDomain } : {}),
+    maxAge: 0,
+    httpOnly: true,
+    secure: !isLocalhost,
+    sameSite: "lax" as const,
+  };
+
+  response.cookies.set("authToken", "", clearOptions);
+  response.cookies.set("userName", "", clearOptions);
+}
+
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const token = request.cookies.get("authToken")?.value;
+  const session = token ? await verifySession(token) : null;
+
+  if (pathname === "/") {
+    if (!session) {
+      const loginRes = NextResponse.redirect(
+        new URL(envConfig.login, request.url),
+      );
+      if (token) clearAuthCookies(loginRes, request);
+      return loginRes;
+    }
+    return NextResponse.next();
+  }
+
+  const isAuthorizedAdmin = Boolean(session);
+
+  if (!isAuthorizedAdmin) {
+    const notFoundResponse = NextResponse.rewrite(
+      new URL("/__404__", request.url),
+      { status: 404 },
     );
 
-    const host = request.headers.get("host") || request.nextUrl.hostname;
-    const isLocalhost =
-      host.includes("localhost") || host.startsWith("127.0.0.1");
+    if (token && !session) {
+      clearAuthCookies(notFoundResponse, request);
+    }
 
-    const cookieDomain = isLocalhost ? undefined : envConfig.domain;
-
-    const clearOptions = {
-      path: "/",
-      ...(cookieDomain ? { domain: cookieDomain } : {}),
-      maxAge: 0,
-      httpOnly: true,
-      secure: !isLocalhost,
-      sameSite: "lax" as const,
-    };
-
-    response.cookies.set("authToken", "", clearOptions);
-    response.cookies.set("userName", "", clearOptions);
-
-    return response;
+    return notFoundResponse;
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    "/",
-    "/create/products",
-    "/create/productType",
-    "/create/units",
-    "/inventory",
-    "/inventory/stock",
-    "/sell",
-  ],
+  matcher: ["/", "/create/:path*", "/inventory/:path*", "/sell/:path*"],
 };
