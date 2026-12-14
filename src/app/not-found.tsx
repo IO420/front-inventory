@@ -7,7 +7,7 @@ export default function NotFound() {
   const router = useRouter();
 
   return (
-    <section className="notfound">
+    <main className="notfound">
       <h1>404</h1>
       <h2>Página no encontrada</h2>
       <p>
@@ -15,6 +15,7 @@ export default function NotFound() {
         la URL o regresa a la página principal.
       </p>
       <button onClick={() => router.push("/")}>Regresar al inicio</button>
-    </section>
+    </main>
   );
 }
+//IO
