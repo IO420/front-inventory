@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import header from "./Header.module.css";
 import HeaderNavigation from "./HeaderNavigation";
+import { verifySession } from "@/lib/session";
 
 async function UserSection() {
   const cookieStore = await cookies();
@@ -12,15 +13,38 @@ async function UserSection() {
   return <span className={header.userName}>{userName}</span>;
 }
 
-export default async function Header() {
-  let role: number = 1;
+async function OrganizationSection() {
+  const cookieStore = await cookies();
+  const organization = cookieStore.get("organization")?.value ?? "";
 
+  return <span className={header.organization}>{organization}</span>;
+}
+
+async function NavigationSection() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("authToken")?.value;
+  const session = await verifySession(token);
+
+  if (!session) return null;
+
+  const role = Number(session.role ?? 1);
+
+  return (
+    <div data-navigation="true" style={{ display: "contents" }}>
+      <HeaderNavigation role={role} />
+    </div>
+  );
+}
+
+export default async function Header() {
   return (
     <>
       <header className={header.header}>
         <div className={header.containerLink}>
-          <HeaderNavigation role={role} />
-          <Link href={"/"}>
+          <Suspense fallback={null}>
+            <NavigationSection />
+          </Suspense>
+          <Link href={"/"} className={header.link}>
             <div className={header.logoContainer}>
               <Image
                 className={header.logo}
@@ -30,6 +54,11 @@ export default async function Header() {
                 style={{ objectFit: "contain" }}
               />
             </div>
+            <Suspense
+              fallback={<span className={header.organization}>Loading</span>}
+            >
+              <OrganizationSection />
+            </Suspense>
           </Link>
         </div>
 

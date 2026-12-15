@@ -1,31 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { jwtVerify } from "jose";
 import { envConfig } from "./actions/envConfig";
-
-const secretKey = process.env.JWT_SECRET;
-const encodedKey = new TextEncoder().encode(secretKey);
-
-interface TokenPayload {
-  role?: string;
-  [key: string]: unknown;
-}
-
-async function verifySession(token: string): Promise<TokenPayload | null> {
-  if (!secretKey) {
-    console.error("JWT_SECRET is not defined");
-    return null;
-  }
-
-  try {
-    const { payload } = await jwtVerify(token, encodedKey, {
-      algorithms: ["HS256"],
-    });
-    return payload as TokenPayload;
-  } catch {
-    return null;
-  }
-}
+import { verifySession } from "./lib/session";
 
 function clearAuthCookies(response: NextResponse, request: NextRequest) {
   const host = request.headers.get("host") || request.nextUrl.hostname;
@@ -49,7 +25,7 @@ function clearAuthCookies(response: NextResponse, request: NextRequest) {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("authToken")?.value;
-  const session = token ? await verifySession(token) : null;
+  const session = await verifySession(token);
 
   if (pathname === "/") {
     if (!session) {
@@ -83,3 +59,4 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: ["/", "/create/:path*", "/inventory/:path*", "/sell/:path*"],
 };
+//IO

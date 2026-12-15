@@ -44,10 +44,13 @@ body {
 main {
   position: relative;
   display: flex;
-  overflow: hidden;
-  padding: 7.5rem 1vw 0rem calc(250px + 1vw);
+  padding: 7.5rem 1vw 0rem 1vw;
   width: 100%;
   transition: padding 0.35s ease;
+}
+
+body:has([data-navigation="true"]) main {
+  padding: 7.5rem 1vw 0rem calc(250px + 1vw);
 }
 
 main::before {
@@ -88,7 +91,7 @@ input {
 }
 
 @media (max-width: 1000px) {
-  main {
+  body:has([data-navigation="true"]) main {
     padding: 7.5rem 1vw 0rem 1vw;
   }
 }
