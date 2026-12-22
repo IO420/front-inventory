@@ -17,11 +17,13 @@ export default function StoreProductCard({ product }: StoreProductCardProps) {
 
   const categoryLabel = product.categories?.[0]?.name || "General";
 
+  const priceInUnits = Number(product.price || 0) / 100;
+
   const formattedPrice = new Intl.NumberFormat("es-MX", {
     style: "currency",
     currency: "MXN",
     minimumFractionDigits: 2,
-  }).format(Number(product.price || 0));
+  }).format(Number.isFinite(priceInUnits) ? priceInUnits : 0);
 
   return (
     <article className={styles.card}>
