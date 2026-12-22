@@ -1,9 +1,8 @@
-// src/components/product/ClientModalWrapper.tsx
 "use client";
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { apiServerRequest } from "@/actions/apiConfig/config";
+import { apiServerRequest } from "@/actions/private/apiConfig/config";
 import ProductDetailView from "./ProductDetailView";
 import type { ProductDetailResponse } from "@/types/product";
 import styles from "./productDetail.module.css";

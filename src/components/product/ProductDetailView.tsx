@@ -8,10 +8,10 @@ import Image from "next/image";
 import DataGrid from "@/components/Table/Grid/Table";
 import { batchColumns, BatchTableRow } from "./batchColumns";
 import {
-  updateInventoryBatchesAction,
   UpdateBatchPayload,
-} from "@/actions/inventory/updateInventoryBatches";
-import { updateProductDetailAction } from "@/actions/inventory/updateProductDetail";
+  updateInventoryBatchesAction,
+} from "@/actions/private/inventory/updateInventoryBatches";
+import { updateProductDetailAction } from "@/actions/private/inventory/updateProductDetail";
 
 interface ProductDetailViewProps {
   detail: ProductDetailResponse;
@@ -513,9 +513,7 @@ export default function ProductDetailView({
           </div>
 
           {productError && (
-            <p style={{ color: "#b52e36", fontSize: "12px" }}>
-              {productError}
-            </p>
+            <p style={{ color: "#b52e36", fontSize: "12px" }}>{productError}</p>
           )}
           {productSuccess && (
             <p style={{ color: "#15803d", fontSize: "12px" }}>
@@ -686,3 +684,4 @@ export default function ProductDetailView({
 
   return <section className={styles.pageContainer}>{cardContent}</section>;
 }
+//IO

@@ -17,7 +17,11 @@ async function OrganizationSection() {
   const cookieStore = await cookies();
   const organization = cookieStore.get("organization")?.value ?? "";
 
-  return <span className={header.organization}>{organization}</span>;
+  return (
+    <span className={header.organization}>
+      {organization.charAt(0).toUpperCase() + organization.slice(1)}
+    </span>
+  );
 }
 
 async function NavigationSection() {
@@ -54,16 +58,14 @@ export default async function Header() {
                 style={{ objectFit: "contain" }}
               />
             </div>
-            <Suspense
-              fallback={<span className={header.organization}>Loading</span>}
-            >
+            <Suspense fallback={null}>
               <OrganizationSection />
             </Suspense>
           </Link>
         </div>
 
         <div className={header.rightSection}>
-          <Suspense fallback={<span className={header.userName}>Loading</span>}>
+          <Suspense fallback={null}>
             <UserSection />
           </Suspense>
         </div>

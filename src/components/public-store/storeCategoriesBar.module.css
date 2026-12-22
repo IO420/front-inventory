@@ -1,0 +1,188 @@
+.section {
+  max-width: 1280px;
+  margin: 0 auto 1rem;
+  padding: 0 1.25rem;
+  position: relative;
+  z-index: 10;
+}
+
+.stripRow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.1rem 0.4rem;
+  scrollbar-width: none;
+}
+
+.stripRow::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(10px);
+  color: #f1f5f9;
+  border-radius: 9px;
+  padding: 1rem 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease;
+}
+
+.pill:hover {
+  background: rgba(15, 23, 42, 0.68);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+.pillActive {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #06132b;
+  font-weight: 700;
+}
+
+.pillActive:hover {
+  background: #ffffff;
+  color: #06132b;
+}
+
+.pillMore {
+  background: rgba(255, 255, 255, 0.14);
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #e2e8f0;
+}
+
+/* Modal */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 19, 43, 0.62);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modalCard {
+  width: 100%;
+  max-width: 720px;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #0b1936;
+  border: 1px solid rgba(191, 219, 254, 0.2);
+  border-radius: 20px;
+  padding: 1.35rem;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.5);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.modalSubtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.modalClose {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modalSearchRow {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.modalSearch {
+  flex: 1;
+  border: 1px solid rgba(191, 219, 254, 0.25);
+  background: rgba(2, 6, 23, 0.45);
+  border-radius: 9999px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  color: #f8fafc;
+  outline: none;
+}
+
+.modalSearch:focus {
+  border-color: #60a5fa;
+}
+
+.modalResetBtn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.modalPills {
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-right: 0.2rem;
+}
+
+.modalPill {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border-radius: 9999px;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modalPillActive {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #06132b;
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .section {
+    padding: 0 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+}

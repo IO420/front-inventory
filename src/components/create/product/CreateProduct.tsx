@@ -19,13 +19,13 @@ import { INITIAL_PRODUCT_FORM, ProductFormData } from "@/types/product";
 import {
   createProductAction,
   uploadProductImageAction,
-} from "@/actions/products/createProductAction";
+} from "@/actions/private/products/createProductAction";
 import {
   mapProductFormToInventoryEntry,
   mapProductFormToPayload,
   mapProductImageToFormData,
 } from "./mappers/createProduct";
-import { registerInventoryEntryAction } from "@/actions/inventory/registerInventoryEntry";
+import { registerInventoryEntryAction } from "@/actions/private/inventory/registerInventoryEntry";
 
 interface CreateProductProps {
   idBranch?: number;

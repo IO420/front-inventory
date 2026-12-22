@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback } from "react";
-import { apiServerRequest } from "@/actions/apiConfig/config";
-import { envConfig } from "@/actions/config";
+import { apiServerRequest } from "@/actions/private/apiConfig/config";
+import { envConfig } from "@/actions/envConfig";
 import { extractRows } from "@/utils/utils";
 import { InventoryFormState } from "@/types/inventory";
 import SearchSelect, {

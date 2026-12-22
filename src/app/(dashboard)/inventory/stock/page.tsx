@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { getLowStockProductsAction } from "@/actions/inventory/getLowStockProducts";
 import LowStockProducts from "@/components/inventory/stock/LowStockProducts";
+import { getLowStockProductsAction } from "@/actions/private/inventory/getLowStockProducts";
 
 async function LowStockContent() {
   const response = await getLowStockProductsAction();
@@ -21,14 +21,15 @@ async function LowStockContent() {
 
 export default function LowStockPage() {
   return (
-      <Suspense
-        fallback={
-          <div style={{ padding: "24px", textAlign: "center", color: "#78869a" }}>
-            Cargando productos con stock bajo...
-          </div>
-        }
-      >
-        <LowStockContent />
-      </Suspense>
+    <Suspense
+      fallback={
+        <div style={{ padding: "24px", textAlign: "center", color: "#78869a" }}>
+          Cargando productos con stock bajo...
+        </div>
+      }
+    >
+      <LowStockContent />
+    </Suspense>
   );
 }
+//IO

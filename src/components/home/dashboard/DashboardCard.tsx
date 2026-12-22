@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { apiServerRequest } from "@/actions/apiConfig/config";
+import { apiServerRequest } from "@/actions/private/apiConfig/config";
 import styles from "./DashboardCard.module.css";
 
 export interface DashboardCardProps {

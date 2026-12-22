@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 
-import { apiServerRequest } from "@/actions/apiConfig/config";
+import { apiServerRequest } from "@/actions/private/apiConfig/config";
 import style from "./Search.module.css";
 
 interface Props<T> {

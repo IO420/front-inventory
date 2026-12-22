@@ -37,20 +37,19 @@ body {
   display: flex;
   min-height: 100dvh;
   width: 100vw;
-  overflow: hidden;
   background-color: #f9f9f9;
 }
 
 main {
   position: relative;
   display: flex;
-  padding: 7.5rem 1vw 0rem 1vw;
+  padding: 6.5rem 0vw 0rem 0vw;
   width: 100%;
   transition: padding 0.35s ease;
 }
 
 body:has([data-navigation="true"]) main {
-  padding: 7.5rem 1vw 0rem calc(250px + 1vw);
+  padding: 6.5rem 0vw 0rem calc(250px);
 }
 
 main::before {
@@ -92,6 +91,6 @@ input {
 
 @media (max-width: 1000px) {
   body:has([data-navigation="true"]) main {
-    padding: 7.5rem 1vw 0rem 1vw;
+    padding: 6.5rem 0vw 0rem 0vw;
   }
 }

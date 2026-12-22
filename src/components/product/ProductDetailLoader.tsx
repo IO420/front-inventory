@@ -1,5 +1,4 @@
-// src/components/product/ProductDetailLoader.tsx
-import { apiServerRequest } from "@/actions/apiConfig/config";
+import { apiServerRequest } from "@/actions/private/apiConfig/config";
 import ProductDetailView from "./ProductDetailView";
 import type { ProductDetailResponse } from "@/types/product";
 

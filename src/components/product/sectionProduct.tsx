@@ -1,6 +1,6 @@
 import SearchProduct from "./searchProduct";
 import styles from "./searchProduct.module.css";
-import { apiServerRequest } from "@/actions/apiConfig/config";
+import { apiServerRequest } from "@/actions/private/apiConfig/config";
 import type { Product } from "@/types/product";
 
 async function fetchProducts(query: string): Promise<Product[]> {

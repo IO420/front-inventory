@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Inventory",
+  title: "CtrlByz",
   description: "get your products",
   icons: {
     icon: [

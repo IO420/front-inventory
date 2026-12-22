@@ -4,12 +4,12 @@ import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { tableProduct } from "@/components/product/columns";
 import { Product } from "@/types/product";
-import { registerInventoryEntryAction } from "@/actions/inventory/registerInventoryEntry";
 import { InventoryEntryData } from "@/types/inventory";
 import DataGrid from "@/components/Table/Grid/Table";
 import Image from "next/image";
 import styles from "./searchProduct.module.css";
 import InventoryEntryCard from "../inventory/InventoryEntryCard";
+import { registerInventoryEntryAction } from "@/actions/private/inventory/registerInventoryEntry";
 
 interface SearchProductProps {
   initialProducts: Product[];

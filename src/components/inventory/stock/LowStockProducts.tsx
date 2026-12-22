@@ -6,10 +6,10 @@ import Image from "next/image";
 import { tableProduct } from "@/components/product/columns";
 import { Product } from "@/types/product";
 import { InventoryEntryData } from "@/types/inventory";
-import { registerInventoryEntryAction } from "@/actions/inventory/registerInventoryEntry";
 import DataGrid from "@/components/Table/Grid/Table";
 import styles from "./lowStockProducts.module.css";
 import InventoryEntryCard from "../InventoryEntryCard";
+import { registerInventoryEntryAction } from "@/actions/private/inventory/registerInventoryEntry";
 
 interface LowStockProductsProps {
   initialProducts: Product[];
@@ -149,3 +149,4 @@ export default function LowStockProducts({
     </div>
   );
 }
+//IO

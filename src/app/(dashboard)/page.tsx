@@ -8,9 +8,7 @@ export default async function Home(props: {
   searchParams?: Promise<{ product?: string }>;
 }) {
   return (
-    <section
-      style={{ display: "flex", flexDirection: "column", width: "100%" }}
-    >
+    <section>
       <HeroBanner />
 
       <div

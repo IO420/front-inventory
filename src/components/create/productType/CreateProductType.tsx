@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ProductType } from "@/types/product";
 
 import styles from "./createProductType.module.css";
-import { createProductTypeAction } from "@/actions/productType/createProductTypeAction";
+import { createProductTypeAction } from "@/actions/private/productType/createProductTypeAction";
 
 interface CreateProductTypeProps {
   onSuccess?: (createdType: ProductType) => void;
